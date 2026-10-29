@@ -20,4 +20,4 @@ from top to bottom.
 The notebook loads the datasets, applies the available QC filters, and plots
 PCA/UMAP for RNA and LSI/UMAP for ATAC. Original counts stay unchanged.
 
-Some QC checks are still missing. See `QC_RECOMMENDATIONS.md` for details.
+See `QC_TODO.md` for the remaining QC checks.

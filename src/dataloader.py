@@ -118,22 +118,37 @@ class Dataloader:
             summary["removed_cells"] = summary["input_cells"] - summary["kept_cells"]
             sample.uns["qc_summary"] = summary
             sample.uns["qc_exclusions"] = sample.obs.loc[~keep, ["sample_id", "barcode", "qc_reason"]].copy()
+            sample.uns["qc_rules"] = "No verified numeric cell filter applied."
             sample.uns["qc_pending"] = "Only reviewed numeric rules applied; unresolved checks are listed in QC_RECOMMENDATIONS.md."
             if dataset_id == "GSE135985":
+                sample.uns["qc_rules"] = "Genes >= 200; mitochondrial counts <= 10%."
                 sample.uns["qc_pending"] = "Paper-inspired 10% mitochondrial gate; mitochondrial-only exclusions need review; doublet rule unresolved."
             elif dataset_id == "GSE143888":
+                sample.uns["qc_rules"] = "Genes > 200; upper gene limits UA 5000, 11 dpa 5500, 12 dpa 4000, 14/17 dpa 6500 (exclusive); mitochondrial counts < 20% at 12/14 dpa, < 25% otherwise."
                 sample.uns["qc_pending"] = "Initial numeric QC reproduced; DoubletFinder calls unavailable."
             elif dataset_id == "GSE145980":
+                sample.uns["qc_rules"] = "Genes > 200; no mitochondrial cutoff."
                 sample.uns["qc_pending"] = "Residual cardiomyocyte/doublet clusters and three conflicting time-point records unresolved; no mitochondrial cutoff imposed."
+            elif dataset_id in ["GSE130699", "GSE142366"] and "RNA" in assay:
+                sample.uns["qc_rules"] = "Genes >= 200 and <= each sample's 99th percentile; mitochondrial counts <= 25%."
+            elif dataset_id in ["GSE153480", "GSE153481"]:
+                sample.uns["qc_rules"] = "Genes >= 200; upper gene limits GSM4644949 7500, GSM4644956 4000, others 6000 (inclusive); mitochondrial counts <= 25%."
+            elif dataset_id in ["GSE108677", "GSE155678"] and "RNA" in assay:
+                sample.uns["qc_rules"] = "Genes >= 400; no mitochondrial cutoff."
             elif dataset_id == "GSE153479":
+                sample.uns["qc_rules"] = "Peak counts 5000-40000 inclusive; blacklist fragments / peak fragments <= 5%."
                 sample.uns["qc_pending"] = "TSS enrichment and multiplet clusters unavailable; blacklist/peak-fragment denominator is provisional."
             elif dataset_id in ["GSE142365", "GSE131600", "GSE215986"] or (dataset_id in ["GSE142366", "GSE155678"] and "ATAC" in assay):
                 sample.uns["qc_pending"] = "No verified numeric cell filter applied; original QC or identity scores unavailable. See QC_RECOMMENDATIONS.md."
             elif dataset_id == "GSE261907":
+                sample.uns["qc_rules"] = "Joint QC: 1000 < RNA counts < 50000 (6 dpa rep 1: < 500000); RNA mitochondrial counts < 10%; 1000 < ATAC counts < 200000 (6 dpa rep 2: < 500000). QC counts use features detected in >= 5 cells."
+                if "nucleosome_signal" in sample.obs:
+                    sample.uns["qc_rules"] += " Nucleosome signal < 2 where measured."
                 sample.uns["qc_pending"] = "Joint RNA/ATAC numeric QC; TSS enrichment, ATAC mitochondrial percentage, and final cluster exclusions unavailable."
                 if "nucleosome_signal" not in sample.obs or sample.obs["nucleosome_signal"].isna().any():
                     sample.uns["qc_pending"] += " Nucleosome QC also missing for some cells."
             elif dataset_id == "GSE306419":
+                sample.uns["qc_rules"] = "500 < counts < 30000; 200 < genes < 4500; mitochondrial counts < 25%."
                 sample.uns["qc_pending"] = "Published numeric rules applied; no doublet or cell-type inference performed."
             sample = sample[keep].copy()
             sample.uns["qc_filtered"] = True
