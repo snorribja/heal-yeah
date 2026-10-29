@@ -1,0 +1,19 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Keep downloaded measurements and private lab data out of Git.
+data/
+*.tar
+*.tar.gz
+*.tgz
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+
