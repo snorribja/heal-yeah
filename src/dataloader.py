@@ -9,10 +9,44 @@ from scipy.sparse import csr_matrix, vstack
 import scanpy as sc
 
 
+KAGGLE_DATASET = "snorribja/heal-yeah"
+
+
 class Dataloader:
 
-    def __init__(self, data_path=Path("../data")):
+    def __init__(self, data_path=None, processed_path=None, use_processed=True):
+        on_kaggle = Path("/kaggle/input").is_dir()
+        if data_path is None:
+            if on_kaggle:
+                import kagglehub
+
+                dataset_path = Path(kagglehub.dataset_download(KAGGLE_DATASET))
+                data_path = dataset_path / "data" if (dataset_path / "data").is_dir() else dataset_path
+            else:
+                data_path = Path("../data")
         self.data_path = Path(data_path)
+        if on_kaggle and (self.data_path / "data").is_dir():
+            self.data_path = self.data_path / "data"
+        if processed_path is None:
+            processed_path = Path("/kaggle/working/processed") if on_kaggle else self.data_path / "processed"
+        self.processed_path = Path(processed_path)
+        self.use_processed = use_processed
+
+    def _read_processed(self, name, filter_cells=False, alternate_name=None):
+        if not self.use_processed:
+            return None
+        ending = "_filtered" if filter_cells else ""
+        names = [name] if alternate_name is None else [name, alternate_name]
+        # Prefer this run's outputs, then any processed files shipped with the source data.
+        for folder in dict.fromkeys([self.processed_path, self.data_path / "processed"]):
+            for stem in names:
+                path = folder / f"{stem}{ending}.h5ad"
+                if path.is_file():
+                    sample = ad.read_h5ad(path)
+                    if bool(sample.uns.get("qc_filtered", False)) != filter_cells:
+                        raise ValueError(f"{path}: QC setting does not match the filename; rebuild with use_processed=False")
+                    return sample
+        return None
 
     def _matrix(self, folder, prefix="", features="genes.tsv", peaks=False):
         table = pd.read_csv(folder / f"{prefix}{features}", sep="\t", header=None, dtype=str, keep_default_na=False)
@@ -164,12 +198,15 @@ class Dataloader:
                 del sample.obs[column]
         sample.strings_to_categoricals()
         if save_data:
-            output_path = self.data_path / "processed" / f"{dataset_id}_{suffix}.h5ad"
+            output_path = self.processed_path / f"{dataset_id}_{suffix}.h5ad"
             output_path.parent.mkdir(parents=True, exist_ok=True)
             sample.write_h5ad(output_path, compression="gzip")
         return sample
 
     def load_GSE135985(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE135985_counts", filter_cells, "GSE135985_RNA_unique")
+        if cached is not None:
+            return cached
         dataset_dir = self.data_path / "GSE135985"
         samples = [
             ("GSM4038976_7DPA_processed/1_Processed_7DPA", "regenerating", 7, "adult", "C57BL/6"),
@@ -223,6 +260,9 @@ class Dataloader:
         return sample
 
     def load_GSE142365(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE142365_counts", filter_cells, "GSE142365_ATAC_unique")
+        if cached is not None:
+            return cached
         sample = self._heart_atac(self.data_path / "GSE142365")
         return self._finish(sample, "GSE142365", "snATAC-seq", save_data, filter_cells=filter_cells)
 
@@ -252,11 +292,19 @@ class Dataloader:
 
     def load_GSE142366(self, save_data=False, filter_cells=False):
         """Return {"RNA": AnnData, "ATAC": AnnData}; bulk RNA is not present locally."""
+        rna = self._read_processed("GSE142366_RNA_counts", filter_cells)
+        atac = self._read_processed("GSE142366_ATAC_counts", filter_cells)
+        if rna is not None and atac is not None:
+            return {"RNA": rna, "ATAC": atac}
+        del rna, atac
         rna = self._finish(self._heart_rna(filter_cells), "GSE142366", "snRNA-seq", save_data, "RNA_counts", filter_cells)
         atac = self._finish(self._heart_atac(self.data_path / "GSE142366"), "GSE142366", "snATAC-seq", save_data, "ATAC_counts", filter_cells)
         return {"RNA": rna, "ATAC": atac}
 
     def load_GSE143888(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE143888_counts", filter_cells, "GSE143888_RNA_unique")
+        if cached is not None:
+            return cached
         dataset_dir = self.data_path / "GSE143888"
         samples = [("GSM4276219", "UA_BRI232", None), ("GSM4276220", "11dpa_BRI230", 11), ("GSM4276221", "12dpa_BRI074", 12), ("GSM4276222", "14dpa_BRI206", 14), ("GSM4276223", "17dpa_BRI231", 17)]
         loaded = []
@@ -292,6 +340,9 @@ class Dataloader:
         return ad.AnnData(matrix, obs=pd.DataFrame(index=pd.Index(cells, name="cell_id")), var=pd.DataFrame(index=pd.Index(features, name="feature_id")))
 
     def load_GSE145980(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE145980_counts", filter_cells, "GSE145980_RNA_unique")
+        if cached is not None:
+            return cached
         dataset_dir = self.data_path / "GSE145980"
         samples = [("wildtype", ",", "wild type"), ("kit_mutant", " ", "kita(w34b2);kitb(sa15356)")]
         # GSM4340645/47/49 have contradictory GEO titles and treatment fields.
@@ -326,6 +377,9 @@ class Dataloader:
         return self._finish(sample, "GSE145980", "scRNA-seq", save_data, filter_cells=filter_cells)
 
     def load_GSE153479(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE153479_counts", filter_cells, "GSE153479_ATAC_unique")
+        if cached is not None:
+            return cached
         dataset_dir = self.data_path / "GSE153479"
         sample = self._h5(dataset_dir / "GSE153479_filtered_peak_bc_matrix.h5", peaks=True)
         sample.obs["barcode"] = sample.obs_names
@@ -374,10 +428,16 @@ class Dataloader:
         return ad.concat(loaded, join="inner", merge="first")
 
     def load_GSE153480(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE153480_counts", filter_cells, "GSE153480_RNA_unique")
+        if cached is not None:
+            return cached
         return self._finish(self._neonatal_rna("GSE153480", filter_cells), "GSE153480", "scRNA-seq", save_data, filter_cells=filter_cells)
 
     def load_GSE153481(self, save_data=False, filter_cells=False):
         """Return the locally supplied RNA subset; ATAC is in GSE153479."""
+        cached = self._read_processed("GSE153481_RNA_counts", filter_cells)
+        if cached is not None:
+            return {"RNA": cached}
         sample = self._neonatal_rna("GSE153481", filter_cells)
         sample.uns["missing_local_assays"] = "ATAC matrices absent in GSE153481; load_GSE153479 provides the ATAC subseries"
         return {"RNA": self._finish(sample, "GSE153481", "scRNA-seq", save_data, "RNA_counts", filter_cells)}
@@ -423,12 +483,21 @@ class Dataloader:
 
     def load_GSE155678(self, save_data=False, filter_cells=False):
         """Keep all original RNA, tdTomato alignments, and ATAC available."""
+        rna = self._read_processed("GSE155678_RNA_counts", filter_cells)
+        td_rna = self._read_processed("GSE155678_RNA_tdTomato_counts", filter_cells)
+        atac = self._read_processed("GSE155678_ATAC_counts", filter_cells)
+        if rna is not None and td_rna is not None and atac is not None:
+            return {"RNA": rna, "RNA_tdTomato": td_rna, "ATAC": atac}
+        del rna, td_rna, atac
         rna = self._finish(self._skin_original_rna(filter_cells=filter_cells), "GSE155678", "scRNA-seq", save_data, "RNA_counts", filter_cells)
         td_rna = self._finish(self._skin_td_rna(filter_cells=filter_cells), "GSE155678", "scRNA-seq", save_data, "RNA_tdTomato_counts", filter_cells)
         atac = self._finish(self._skin_atac(), "GSE155678", "scATAC-seq", save_data, "ATAC_counts", filter_cells)
         return {"RNA": rna, "RNA_tdTomato": td_rna, "ATAC": atac}
 
     def load_GSE215986(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE215986_counts", filter_cells, "GSE215986_ATAC_unique")
+        if cached is not None:
+            return cached
         path = self.data_path / "GSE215986" / "GSE215986_scATACseq_raw_peak_count_matrix.csv"
         sample = self._text_matrix(path, ",", False)
         sample.obs["barcode"] = sample.obs_names
@@ -443,6 +512,22 @@ class Dataloader:
         """Return combined RNA and ATAC keyed by sample ID (incompatible peak sets)."""
         dataset_dir = self.data_path / "GSE261907"
         samples = [("GSM8153932", "0dpa1", 0), ("GSM8153933", "0dpa2", 0), ("GSM8153934", "1dpa1", 1), ("GSM8153935", "1dpa2", 1), ("GSM8153936", "2dpa1", 2), ("GSM8153937", "2dpa2", 2), ("GSM8153938", "4dpa1", 4), ("GSM8153939", "4dpa2", 4), ("GSM8153940", "6dpa1", 6), ("GSM8153941", "6dpa2", 6)]
+        rna_cached = self._read_processed("GSE261907_RNA_counts", filter_cells, "GSE261907_RNA_unique")
+        atac_cached = {}
+        if rna_cached is not None:
+            for sample_id, name, days in samples:
+                sample = self._read_processed(f"GSE261907_ATAC_{sample_id}_counts", filter_cells, f"GSE261907_ATAC_{sample_id}_unique")
+                if sample is None:
+                    break
+                expected_cells = rna_cached.obs_names[rna_cached.obs["sample_id"] == sample_id]
+                if not sample.obs_names.equals(expected_cells):
+                    raise ValueError(f"{sample_id}: processed RNA and ATAC cell IDs differ; rebuild with use_processed=False")
+                atac_cached[sample_id] = sample
+            if len(atac_cached) == len(samples):
+                return {"RNA": rna_cached, "ATAC": atac_cached}
+        # Rebuild paired modalities together if any part of their cache is missing.
+        del rna_cached, atac_cached
+        sample = None
         rna, atac = [], {}
         for number, (sample_id, name, days) in enumerate(samples):
             sample = self._matrix(dataset_dir, f"{sample_id}_{name}_", "features.tsv")
@@ -484,6 +569,9 @@ class Dataloader:
         return {"RNA": rna_result, "ATAC": atac}
 
     def load_GSE306419(self, save_data=False, filter_cells=False):
+        cached = self._read_processed("GSE306419_counts", filter_cells, "GSE306419_RNA_unique")
+        if cached is not None:
+            return cached
         dataset_dir = self.data_path / "GSE306419"
         samples = [("GSM9199072", "SID169367", None), ("GSM9199073", "SID169368", 2), ("GSM9199074", "SID169369", 4), ("GSM9199075", "SID169370", 6)]
         loaded = []
@@ -498,17 +586,29 @@ class Dataloader:
 
     def load_unique_datasets(self, save_data=False, filter_cells=False):
         """Load unique libraries; filter_cells applies the available rules in QC_RECOMMENDATIONS.md."""
+        heart_rna = self._read_processed("GSE130699_RNA_unique", filter_cells)
+        if heart_rna is None:
+            heart_rna = self._finish(self._heart_rna(filter_cells), "GSE130699", "snRNA-seq", False, filter_cells=filter_cells)
+        skin_rna = self._read_processed("GSE108677_RNA_mm10_unique", filter_cells)
+        if skin_rna is None:
+            skin_rna = self._finish(self._skin_original_rna(["GSM2910018", "GSM2910019", "GSM2910020", "GSM3187763"], filter_cells), "GSE108677", "scRNA-seq", False, filter_cells=filter_cells)
+        skin_td_rna = self._read_processed("GSE108677_RNA_tdTomato_unique", filter_cells)
+        if skin_td_rna is None:
+            skin_td_rna = self._finish(self._skin_td_rna(["GSM4797739", "GSM4797743", "GSM4797744", "GSM4797746", "GSM4797747"], filter_cells), "GSE108677", "scRNA-seq", False, filter_cells=filter_cells)
+        skin_atac = self._read_processed("GSE131600_ATAC_unique", filter_cells)
+        if skin_atac is None:
+            skin_atac = self._finish(self._skin_atac(), "GSE131600", "scATAC-seq", False, filter_cells=filter_cells)
         datasets = {
             "GSE135985_RNA": self.load_GSE135985(filter_cells=filter_cells),
             "GSE142365_ATAC": self.load_GSE142365(filter_cells=filter_cells),
-            "GSE130699_RNA": self._finish(self._heart_rna(filter_cells), "GSE130699", "snRNA-seq", False, filter_cells=filter_cells),
+            "GSE130699_RNA": heart_rna,
             "GSE143888_RNA": self.load_GSE143888(filter_cells=filter_cells),
             "GSE145980_RNA": self.load_GSE145980(filter_cells=filter_cells),
             "GSE153479_ATAC": self.load_GSE153479(filter_cells=filter_cells),
             "GSE153480_RNA": self.load_GSE153480(filter_cells=filter_cells),
-            "GSE108677_RNA_mm10": self._finish(self._skin_original_rna(["GSM2910018", "GSM2910019", "GSM2910020", "GSM3187763"], filter_cells), "GSE108677", "scRNA-seq", False, filter_cells=filter_cells),
-            "GSE108677_RNA_tdTomato": self._finish(self._skin_td_rna(["GSM4797739", "GSM4797743", "GSM4797744", "GSM4797746", "GSM4797747"], filter_cells), "GSE108677", "scRNA-seq", False, filter_cells=filter_cells),
-            "GSE131600_ATAC": self._finish(self._skin_atac(), "GSE131600", "scATAC-seq", False, filter_cells=filter_cells),
+            "GSE108677_RNA_mm10": skin_rna,
+            "GSE108677_RNA_tdTomato": skin_td_rna,
+            "GSE131600_ATAC": skin_atac,
             "GSE215986_ATAC": self.load_GSE215986(filter_cells=filter_cells),
             "GSE306419_RNA": self.load_GSE306419(filter_cells=filter_cells),
         }
@@ -540,7 +640,7 @@ class Dataloader:
             self._finish(sample, study, sample.uns["assay"], False)
             if save_data:
                 ending = "unique_filtered" if filter_cells else "unique"
-                output_path = self.data_path / "processed" / f"{name}_{ending}.h5ad"
+                output_path = self.processed_path / f"{name}_{ending}.h5ad"
                 output_path.parent.mkdir(parents=True, exist_ok=True)
                 sample.write_h5ad(output_path, compression="gzip")
         return datasets
