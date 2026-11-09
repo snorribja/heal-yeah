@@ -6,6 +6,7 @@ __pycache__/
 build/
 dist/
 .ipynb_checkpoints/
+data.zip
 
 # Keep downloaded measurements and private lab data out of Git.
 data/
