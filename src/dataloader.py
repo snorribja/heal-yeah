@@ -27,8 +27,12 @@ class Dataloader:
         self.data_path = Path(data_path)
         if on_kaggle and (self.data_path / "data").is_dir():
             self.data_path = self.data_path / "data"
+        self.input_processed_path = self.data_path.parent / "processed"
+        # With unwrapped study folders, the Kaggle dataset mount is already the root.
+        if on_kaggle and self.data_path.name != "data":
+            self.input_processed_path = self.data_path / "processed"
         if processed_path is None:
-            processed_path = Path("/kaggle/working/processed") if on_kaggle else self.data_path / "processed"
+            processed_path = Path("/kaggle/working/processed") if on_kaggle else self.input_processed_path
         self.processed_path = Path(processed_path)
         self.use_processed = use_processed
 
@@ -38,7 +42,7 @@ class Dataloader:
         ending = "_filtered" if filter_cells else ""
         names = [name] if alternate_name is None else [name, alternate_name]
         # Prefer this run's outputs, then any processed files shipped with the source data.
-        for folder in dict.fromkeys([self.processed_path, self.data_path / "processed"]):
+        for folder in dict.fromkeys([self.processed_path, self.input_processed_path]):
             for stem in names:
                 path = folder / f"{stem}{ending}.h5ad"
                 if path.is_file():
@@ -548,7 +552,9 @@ class Dataloader:
                 peaks.obs.loc[peaks.obs["qc_total_counts"] <= 1000, "qc_reason"] += "low ATAC counts; "
                 peaks.obs.loc[peaks.obs["qc_total_counts"] >= upper, "qc_reason"] += "high ATAC counts; "
                 # shortcut: reuse reviewed fragment-length counts; recompute them if the source fragments change.
-                metrics_path = self.data_path / "processed" / "qc_review" / f"GSE261907_ATAC_{sample_id}_fragment_length_metrics.csv"
+                metrics_path = self.processed_path / "qc_review" / f"GSE261907_ATAC_{sample_id}_fragment_length_metrics.csv"
+                if not metrics_path.is_file():
+                    metrics_path = self.input_processed_path / "qc_review" / f"GSE261907_ATAC_{sample_id}_fragment_length_metrics.csv"
                 if metrics_path.is_file():
                     metrics = pd.read_csv(metrics_path, index_col="barcode")
                     if not metrics.index.is_unique:
