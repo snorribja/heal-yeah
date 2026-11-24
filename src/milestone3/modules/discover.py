@@ -40,11 +40,11 @@ KL_SHARED_WEIGHT = 1e-4
 KL_SPECIFIC_WEIGHT = 1e-4
 ADVERSARY_WEIGHT = 100.0
 ADVERSARY_HIDDEN_UNITS = 128
-ADVERSARY_STEPS = 1             # adversary updates per minibatch (paper: 1); more makes the adversary stronger
+ADVERSARY_STEPS = 5             # adversary updates per minibatch (paper: 1); 5 removed species from z best in test_discover
 LEARNING_RATE = 1e-3
 ADVERSARY_LEARNING_RATE = 1e-3
 BATCH_SIZE = 512
-MAX_EPOCHS = 60
+MAX_EPOCHS = 100
 PATIENCE = 8
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
