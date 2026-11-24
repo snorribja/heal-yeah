@@ -3,11 +3,16 @@ GEOparse
 h5py
 ipykernel
 kagglehub
+leidenalg
 matplotlib
 numpy
+openpyxl
 pandas
+pertpy[jax]
+pyreadr
 scanpy
 scikit-image
 scikit-learn
 scipy
+torch
 umap-learn

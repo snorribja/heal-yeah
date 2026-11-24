@@ -18,3 +18,6 @@ data/
 *.fq
 *.fq.gz
 
+
+# Backups of replaced files (kept locally, not in Git)
+backups/

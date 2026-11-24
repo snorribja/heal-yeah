@@ -31,7 +31,8 @@ import anndata as ad
 # ---------------- settings ----------------
 ACCESSIONS = [
     "GSE145980", "GSE137971", "GSE306419",              # zebrafish heart, fin, skin
-    "GSE153480", "GSE143888", "GSE135985", "GSE155678",  # mouse heart, digit tip (Johnson, Storer), skin
+    "GSE153480", "GSE135985", "GSE155678",               # mouse heart, digit tip (Storer), skin
+    # "GSE143888",                                      # mouse digit tip (Johnson): left out for now, Storer has both outcomes
 ]
 MIN_GENES = 200                          # remove cells with fewer detected genes
 MAX_PERCENT_MITOCHONDRIAL = 20.0         # remove cells with a higher mitochondrial share (%)
@@ -39,9 +40,10 @@ MAX_PERCENT_MITOCHONDRIAL_BY_STUDY = {}  # exceptions, e.g. {"GSE145980": 30.0}
 REMOVE_DOUBLETS = True                   # Scrublet, run per sample
 SEED = 0
 
-REPOSITORY = Path(__file__).resolve().parents[2]   # src/milestone3/ -> repository root
+REPOSITORY = Path(__file__).resolve().parents[3]   # src/milestone3/modules/ -> repository root
 INPUT_FOLDER = REPOSITORY / "data" / "raw_counts"
 OUTPUT_FOLDER = REPOSITORY / "data" / "preprocessed"
+RESULTS_FOLDER = Path(__file__).resolve().parents[1] / "outputs"   # analysis results; data/ holds only the datasets
 
 
 # ---------------- sample design ----------------
