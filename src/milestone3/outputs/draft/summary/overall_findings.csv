@@ -1,0 +1,14 @@
+cell_type,log2_change_zebrafish_regenerating,log2_change_mouse_regenerating,log2_change_mouse_scarring,confident_zebrafish_regenerating,confident_mouse_regenerating,confident_mouse_scarring,activation_zebrafish_regenerating,activation_mouse_regenerating,activation_mouse_scarring
+mural,0.0,0.0,0.0,False,False,False,,0.8858204296453951,0.8840674681990901
+dendritic_cell,0.0,0.0,0.0,False,False,False,,0.807532856833401,0.9349707455949863
+fibroblast,0.0,0.0,0.0,False,False,False,0.8396488095817285,0.8808624390949451,0.8613916145803054
+macrophage,1.303869333408533,1.1909769385292652,0.0,True,True,False,0.5373639130816368,0.923458600795557,0.777388718179725
+endothelial,-0.9050388964435282,0.0,-0.7563332196466811,True,False,True,0.4026851427547254,0.9303062464551587,0.7906509434850877
+neutrophil,0.0,0.0,1.1352579256600568,False,False,False,,0.8114954585420833,0.30407705864881296
+basal_keratinocyte,-1.3720551175324809,0.0,0.0,True,False,False,0.5576152302008495,,
+suprabasal_keratinocyte,-2.415952185452315,0.0,0.8492187041098906,True,False,False,0.5966395936309997,0.4477947729400833,0.5877093787291908
+cardiomyocyte,0.0,0.0,0.0,False,False,False,0.3999379356895778,0.6590038237400916,
+erythroid,0.0,0.0,0.0,False,False,False,0.5254040866199785,,
+osteo_chondro,0.0,0.0,0.0,False,False,False,0.4621135450423147,,
+t_nk_cell,-0.9472961241687431,0.0,0.0,True,False,False,0.31420124170154584,,
+b_cell,0.0,0.0,0.0,False,False,False,0.31074097159949443,,

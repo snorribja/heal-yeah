@@ -315,7 +315,7 @@ def save_figure(figure, file_path):
         print("Saved to", file_path)
 
 
-def plot_activation(activations, arm_names, file_path=None):
+def plot_activation(activations, arm_names, file_path=None, title="Activation after injury, per study, outcome and phase"):
     """Heatmap of activation A per cell type (rows) and study, outcome and phase (columns), like Figure 4 of Milestone 2.
 
     arm_names: (study, outcome) -> short name, e.g. scCODA.ARM_NAMES. Numbers in italics: fewer than 2 uninjured or
@@ -362,12 +362,13 @@ def plot_activation(activations, arm_names, file_path=None):
                       ha="center", va="bottom", fontsize=8, fontweight="bold")
             start = number
     figure.colorbar(image, ax=axis, fraction=0.03, pad=0.02, label="activation A (latent shift / cell SD)")
-    axis.set_title("Activation after injury, per study, outcome and phase", loc="left", fontweight="bold", pad=36)
+    axis.set_title(title, loc="left", fontweight="bold", pad=36)
     save_figure(figure, file_path)
     return figure
 
 
-def plot_regenerating_vs_scarring(comparison, file_path=None):
+def plot_regenerating_vs_scarring(comparison, file_path=None,
+                                  title="Mouse: regenerating vs scarring (number = activation of the difference)"):
     """Mouse regenerating (blue) vs scarring (orange) activation per cell type and phase, like Figure 5 of Milestone 2.
 
     The number above each pair is the activation of the regenerating minus scarring shift.
@@ -396,7 +397,6 @@ def plot_regenerating_vs_scarring(comparison, file_path=None):
     axis.grid(axis="y", color="#eeeeee")
     axis.set_axisbelow(True)
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False, fontsize=8)
-    axis.set_title("Mouse: regenerating vs scarring (number = activation of the difference)", loc="left",
-                   fontweight="bold", fontsize=9, pad=10)
+    axis.set_title(title, loc="left", fontweight="bold", fontsize=9, pad=10)
     save_figure(figure, file_path)
     return figure
