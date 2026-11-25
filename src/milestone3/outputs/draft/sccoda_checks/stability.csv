@@ -1,0 +1,12 @@
+comparison,cell_type,main_log2_change,main_lower_89,main_upper_89,refits,found_again,not_found_in
+zebrafish_regenerating,endothelial,-0.9050388964435282,-1.6318379045231024,-0.017467247058708057,8,5,without GSE137971; without GSE145980; without GSE153480
+zebrafish_regenerating,macrophage,1.303869333408533,0.6199477684497449,1.897064149866752,8,7,without GSE145980
+zebrafish_regenerating,t_nk_cell,-0.9472961241687431,-1.7193613548223659,-0.003815812191786733,8,5,without GSE137971; without GSE153480; without GSE306419
+zebrafish_regenerating,basal_keratinocyte,-1.3720551175324809,-2.0192611226015686,-0.6995292850718724,8,7,without GSE137971
+zebrafish_regenerating,suprabasal_keratinocyte,-2.415952185452315,-3.2404351506385938,-1.4121703591736725,8,7,without GSE137971
+mouse_regenerating,macrophage,1.1909769385292652,0.5028523761009454,1.8317555302159632,8,8,
+mouse_scarring,endothelial,-0.7563332196466811,-1.3686070280979754,-0.10840028209750571,8,6,without GSE135985; without GSE153480
+scarring_minus_regenerating,macrophage,-0.7648257041927802,-1.4656883581481586,-7.51535235876895e-05,8,3,without GSE135985; without GSE145980; without GSE153480; without GSE155678; without GSE306419
+zebrafish_minus_mouse_regenerating,basal_keratinocyte,-1.1455907605108577,-2.1267684255081307,-0.03848146135314698,8,4,without GSE135985; without GSE137971; without GSE153480; without GSE155678
+zebrafish_minus_mouse_regenerating,suprabasal_keratinocyte,-1.9655695644311488,-3.2364772169171605,-0.351529598597258,8,5,without GSE137971; without GSE153480; without GSE155678
+zebrafish_minus_mouse_regenerating,t_nk_cell,-0.991474068081585,-1.925005490732419,-0.0047833318672173605,8,4,without GSE137971; without GSE153480; without GSE155678; without GSE306419

@@ -1,0 +1,28 @@
+species,study,outcome,phase,cell_type,activation,n_uninjured_samples,n_injured_samples,n_uninjured_cells,n_injured_cells,arm,small_baseline,baseline_under_20_cells
+mouse,tendon,B6 adult,early,endothelial,1.1153481365666997,1,1,66,32,B6 adult 3 dpi,True,False
+mouse,tendon,B6 adult,early,fibroblast,1.2940954652650118,1,1,16,241,B6 adult 3 dpi,True,True
+mouse,tendon,B6 adult,late,endothelial,0.7773787081110193,1,1,66,106,B6 adult 14 dpi,True,False
+mouse,tendon,B6 adult,late,fibroblast,1.2393374251406934,1,1,16,3000,B6 adult 14 dpi,True,True
+mouse,tendon,B6 neonatal,early,blastema_progenitor,0.33997283954524427,1,1,33,139,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,endothelial,0.43909987626568464,1,1,303,185,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,erythroid,1.1135411962810067,1,1,24,386,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,fibroblast,0.6396194192504943,1,1,2260,3069,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,macrophage,0.7668548228662807,1,1,245,3422,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,mural,0.35663815919403363,1,1,87,318,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,schwann_neural,0.6969962679087022,1,1,864,111,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,early,t_nk_cell,0.6280876849923382,1,1,24,346,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,late,blastema_progenitor,0.6854981740654716,1,1,33,113,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,endothelial,0.45780541964715465,1,1,303,234,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,erythroid,0.8732704793625887,1,1,24,47,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,fibroblast,0.6372739856822486,1,1,2260,5722,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,macrophage,0.7502393364163858,1,1,245,1294,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,mural,0.42907699278572625,1,1,87,221,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,schwann_neural,0.9439221024292015,1,1,864,268,B6 neonatal 14 dpi,False,False
+mouse,tendon,B6 neonatal,late,t_nk_cell,0.7613299751382245,1,1,24,172,B6 neonatal 14 dpi,False,False
+mouse,tendon,MRL,late,endothelial,0.5972172923653428,1,1,37,162,MRL 14 dpi,True,False
+mouse,tendon,MRL,late,fibroblast,0.957534724630444,1,1,29,2869,MRL 14 dpi,True,False
+mouse,tendon,B6 adult,early,all cells,0.8582076758971552,1,1,104,5143,B6 adult 3 dpi,True,False
+mouse,tendon,B6 adult,late,all cells,0.6504074796979666,1,1,104,4772,B6 adult 14 dpi,True,False
+mouse,tendon,B6 neonatal,early,all cells,0.6199856208268918,1,1,3933,10486,B6 neonatal 3 dpi,False,False
+mouse,tendon,B6 neonatal,late,all cells,0.524830063971401,1,1,3933,8290,B6 neonatal 14 dpi,False,False
+mouse,tendon,MRL,late,all cells,0.5286680321838015,1,1,91,5447,MRL 14 dpi,True,False

@@ -7,13 +7,14 @@ zebrafish-mouse ortholog table.
 For each zebrafish gene the match type is one of:
     one_to_one        one zebrafish gene <-> one mouse gene
     copies_combined   two or more zebrafish copies of one mouse gene; their counts are added
-    ambiguous         one zebrafish gene matches several mouse genes; left out
-    no_match          no mouse gene; left out, but listed for step 6
+    ambiguous         one zebrafish gene matches several mouse genes; left out of the shared genes,
+                      but listed for step 6 together with the no_match genes
+    no_match          no mouse gene; left out of the shared genes, but listed for step 6
 
 Reads data/preprocessed/ (step 1) and writes data/matched/:
     <species>_<tissue>_<GSE>.h5ad   every study on the same mouse genes, in the same order
     gene_table.csv                  every zebrafish gene with its mouse gene and match type
-    zebrafish_only_genes.csv        zebrafish genes with no mouse match
+    zebrafish_only_genes.csv        zebrafish genes with no single mouse match (no_match and ambiguous)
     index.csv                       one row per study
 
 Each output file has raw counts in layers["counts"] and log-normalised values in .X,
@@ -169,7 +170,8 @@ def run(accessions=preprocess_data.ACCESSIONS):
 
     # 5. tables
     gene_table.to_csv(output_folder / "gene_table.csv", index=False)
-    gene_table[gene_table["match_type"] == "no_match"].to_csv(output_folder / "zebrafish_only_genes.csv", index=False)
+    gene_table[gene_table["match_type"].isin(["no_match", "ambiguous"])].to_csv(output_folder / "zebrafish_only_genes.csv",
+                                                                            index=False)
     pd.DataFrame(rows).to_csv(output_folder / "index.csv", index=False)
     counts_by_type = gene_table["match_type"].value_counts().to_dict()
     (output_folder / "summary.json").write_text(json.dumps(dict(n_shared_genes=len(shared_genes),

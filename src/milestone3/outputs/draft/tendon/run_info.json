@@ -1,0 +1,7 @@
+{
+ "minutes": 8.8,
+ "cells_kept": 38266,
+ "matched_genes_missing_in_tendon": 7,
+ "models_folder": "/Users/alexandershih/Documents/GitHub/heal-yeah/data/models/public_six_studies",
+ "note": "no per-cell data is saved; scCODA is descriptive (one sample per group)"
+}

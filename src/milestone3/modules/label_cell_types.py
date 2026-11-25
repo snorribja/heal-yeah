@@ -370,9 +370,9 @@ def cross_species_check(accessions):
         axis.text(column, row, "*", ha="center", va="center")
     axis.set_xlabel("mouse cell type")
     axis.set_ylabel("zebrafish cell type")
-    axis.set_title(f"Cross-species check on {len(genes)} one-to-one orthologs (* = best match)")
+    axis.set_title(f"Cross-species ortholog correlation on {len(genes)} one-to-one orthologs")
     figure.colorbar(image, ax=axis, label="correlation")
-    figure.savefig(OUTPUT_FOLDER / "cross_species_check.png", dpi=150, bbox_inches="tight")
+    figure.savefig(OUTPUT_FOLDER / "cross_species_ortholog_correlation.png", dpi=150, bbox_inches="tight")
     plt.close(figure)
     print(f"cross-species check: {summary['passes'].sum()} of {len(summary)} zebrafish types match the mouse type "
           f"with the same name")

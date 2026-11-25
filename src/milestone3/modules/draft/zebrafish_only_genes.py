@@ -104,12 +104,16 @@ def plot_top(changes, candidates, file_path):
 
 def run():
     OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
-    only_genes = pd.read_csv(match_genes.OUTPUT_FOLDER / "zebrafish_only_genes.csv")["zebrafish_gene"].dropna().unique().tolist()
+    only_table = pd.read_csv(match_genes.OUTPUT_FOLDER / "zebrafish_only_genes.csv")
+    only_genes = only_table["zebrafish_gene"].dropna().unique().tolist()
     studies = zebrafish_studies()
-    print(f"{len(only_genes)} zebrafish genes with no mouse match; studies: {studies}")
+    print(f"{len(only_genes)} zebrafish genes with no single mouse match; studies: {studies}")
     changes = pd.concat([study_changes(accession, only_genes) for accession in studies], ignore_index=True)
     changes.to_csv(OUTPUT_FOLDER / "changes_per_study.csv", index=False)
     candidates = candidates_from(changes)
+    # ambiguous genes match several mouse genes, so they are flagged rather than called zebrafish-only
+    candidates = candidates.merge(only_table[["zebrafish_gene", "match_type"]].drop_duplicates(),
+                                  on="zebrafish_gene", how="left")
     candidates.to_csv(OUTPUT_FOLDER / "candidates.csv", index=False)
     print(candidates.groupby("cell_type").size().rename("candidate genes").to_string())
     plot_top(changes, candidates, OUTPUT_FOLDER / "figures" / "top_candidates.png")

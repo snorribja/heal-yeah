@@ -170,7 +170,89 @@ def plot_findings(file_path):
     print(summary.round(2).to_string())
 
 
-if __name__ == "__main__":
+# ---------------- Figure 3: abundance vs activation quadrants ----------------
+def quadrant_name(log2_change, confident, activation, threshold):
+    activated = activation >= threshold
+    if not confident or log2_change == 0:
+        return "activated only" if activated else "neither"
+    if log2_change > 0:
+        return "grows + activated" if activated else "grows only"
+    return "shrinks + activated" if activated else "shrinks only"
+
+
+def impact_table():
+    """Per arm and cell type: scCODA log2 change, confident, activation A, uninjured share and impact = A x share.
+    Reads overall_findings.csv (Figure 2) and the pooled scCODA table; nothing is refit."""
+    findings = pd.read_csv(OUTPUT_FOLDER / "overall_findings.csv", index_col=0)
+    pooled = pd.read_csv(scCODA.OUTPUT_FOLDER / "pooled" / "pooled_conditions.csv")
+    share = pooled.set_index(["comparison", "cell_type"])["percent_uninjured"] / 100
+    rows = []
+    for arm in ARMS:
+        threshold = findings[f"activation_{arm}"].median()
+        for cell_type, values in findings.iterrows():
+            activation, log2_change = values[f"activation_{arm}"], values[f"log2_change_{arm}"]
+            if np.isnan(activation) or np.isnan(log2_change):
+                continue
+            confident = bool(values[f"confident_{arm}"])
+            uninjured_share = share.get((arm, cell_type), np.nan)
+            rows.append(dict(arm=arm, cell_type=cell_type, log2_change=log2_change, confident=confident,
+                             activation=activation, activation_median_of_arm=threshold,
+                             quadrant=quadrant_name(log2_change, confident, activation, threshold),
+                             uninjured_share=uninjured_share, impact=activation * uninjured_share))
+    return pd.DataFrame(rows)
+
+
+def plot_quadrants(table, file_path):
+    from adjustText import adjust_text
+    x_limit = max(np.abs(table["log2_change"]).max(), 0.5) * 1.35
+    y_low, y_high = table["activation"].min(), table["activation"].max()
+    y_margin = (y_high - y_low) * 0.18
+    figure, axes = plt.subplots(1, len(ARMS), figsize=(5 * len(ARMS), 5), sharex=True, sharey=True)
+    for axis, arm in zip(axes, ARMS):
+        rows = table[table["arm"] == arm]
+        threshold = rows["activation_median_of_arm"].iloc[0]
+        color = ARM_COLORS[arm]
+        axis.axvline(0, color="#888888", linestyle="--", linewidth=0.8)
+        axis.axhline(threshold, color="#888888", linestyle="--", linewidth=0.8)
+        filled = rows[rows["confident"]]
+        hollow = rows[~rows["confident"]]
+        axis.scatter(filled["log2_change"], filled["activation"], s=55, color=color, edgecolor=color, zorder=3)
+        axis.scatter(hollow["log2_change"], hollow["activation"], s=55, facecolor="white", edgecolor=color,
+                     linewidth=1.5, zorder=3)
+        axis.set_xlim(-x_limit, x_limit)
+        axis.set_ylim(y_low - y_margin, y_high + y_margin)
+        corner = dict(fontsize=7.5, color="#999999", transform=axis.transAxes)
+        axis.text(0.98, 0.98, "grows + activated", ha="right", va="top", **corner)
+        axis.text(0.98, 0.02, "grows only", ha="right", va="bottom", **corner)
+        axis.text(0.02, 0.98, "shrinks + activated", ha="left", va="top", **corner)
+        axis.text(0.02, 0.02, "shrinks only", ha="left", va="bottom", **corner)
+        texts = [axis.text(x, y, nice(cell_type), fontsize=7.5)
+                 for x, y, cell_type in zip(rows["log2_change"], rows["activation"], rows["cell_type"])]
+        adjust_text(texts, x=rows["log2_change"].to_numpy(), y=rows["activation"].to_numpy(), ax=axis,
+                    arrowprops=dict(arrowstyle="-", color="#bbbbbb", linewidth=0.5), expand=(1.3, 1.6))
+        axis.set_title(ARM_LABELS[arm], fontweight="bold", fontsize=10, color=color)
+        axis.set_xlabel("change in cell-type share (pooled scCODA, log2)", fontsize=8.5)
+        axis.text(0.5, -0.2, f"dashed horizontal: median A of this arm ({threshold:.2f})", ha="center",
+                  fontsize=7.5, color="#666666", transform=axis.transAxes)
+    axes[0].set_ylabel("activation A after injury (PCA)", fontsize=8.5)
+    handles = [plt.Line2D([], [], marker="o", linestyle="", color="#555555", markersize=7, label="confident scCODA change"),
+               plt.Line2D([], [], marker="o", linestyle="", markerfacecolor="white", markeredgecolor="#555555",
+                          markersize=7, label="not confident (mostly 0 = no credible change; off 0 = credible effect but its 89% interval includes 0)")]
+    figure.legend(handles=handles, loc="upper center", bbox_to_anchor=(0.5, -0.02), ncol=2, frameon=False, fontsize=9)
+    figure.suptitle("Abundance vs activation per cell type. Zebrafish A comes from its own PCA, so each arm "
+                    "uses its own median as the activation line", fontsize=10, fontweight="bold")
+    figure.tight_layout()
+    scGen.save_figure(figure, file_path)
+    plt.close(figure)
+
+
+if __name__ == "__main__" and "--quadrants" in sys.argv:
+    # only the quadrant figure, from overall_findings.csv (no refits)
+    impacts = impact_table()
+    impacts.to_csv(OUTPUT_FOLDER / "impact_table.csv", index=False)
+    print(impacts.round(2).to_string())
+    plot_quadrants(impacts, OUTPUT_FOLDER / "abundance_vs_activation.png")
+elif __name__ == "__main__":
     OUTPUT_FOLDER.mkdir(parents=True, exist_ok=True)
     plot_findings(OUTPUT_FOLDER / "overall_findings.png")
     adata = injury_response.load_cells(preprocess_data.ACCESSIONS)
