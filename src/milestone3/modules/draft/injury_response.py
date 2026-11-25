@@ -30,7 +30,7 @@ import discover
 import pca
 
 # ---------------- settings ----------------
-MAX_CELLS_PER_SAMPLE = 1000
+MAX_CELLS_PER_SAMPLE = 1000        # None = every cell (no subsampling)
 NUMBER_OF_GENES = 2000
 PCA_COMPONENTS = 50
 SEED = 0
@@ -41,6 +41,9 @@ MODELS = ["scGen", "Discover", "PCA"]
 
 # ---------------- data ----------------
 def draw_cells(adata, max_cells_per_sample, seed=SEED):
+    """The same number of cells from every sample (at most max_cells_per_sample); None keeps every cell."""
+    if max_cells_per_sample is None:
+        return adata
     random = np.random.default_rng(seed)
     keep = []
     for sample, rows in adata.obs.groupby("sample", observed=True).indices.items():

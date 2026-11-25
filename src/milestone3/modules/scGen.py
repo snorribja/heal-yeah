@@ -388,7 +388,9 @@ def plot_regenerating_vs_scarring(comparison, file_path=None,
     axis.set_xticks(x, table["phase"], fontsize=8)
     for cell_type, rows in table.groupby("cell_type", sort=False):
         first, last = rows.index.min(), rows.index.max()
-        axis.text((first + last) / 2, -0.16, cell_type, transform=axis.get_xaxis_transform(), ha="center", va="top", fontsize=8)
+        # slanted, so the names of neighbouring cell types with a single phase do not run into each other
+        axis.text((first + last) / 2, -0.14, cell_type, transform=axis.get_xaxis_transform(), ha="right", va="top",
+                  rotation=30, rotation_mode="anchor", fontsize=8)
         if first > 0:
             axis.axvline(first - 0.5, color="#dddddd", linewidth=0.8)
     axis.set_xlim(-0.6, len(table) - 0.4)
@@ -396,7 +398,7 @@ def plot_regenerating_vs_scarring(comparison, file_path=None,
     axis.set_ylabel("activation A")
     axis.grid(axis="y", color="#eeeeee")
     axis.set_axisbelow(True)
-    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=2, frameon=False, fontsize=8)
+    axis.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, frameon=False, fontsize=8)
     axis.set_title(title, loc="left", fontweight="bold", fontsize=9, pad=10)
     save_figure(figure, file_path)
     return figure
