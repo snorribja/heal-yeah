@@ -170,10 +170,15 @@ def fit_sccoda(counts, covariates, reference):
         if not key.startswith("effect_df_"):
             continue
         effects = data["coda"].varm[key]
+        # newer pertpy reports an 89% equal-tailed interval; older pertpy (the only one for Python 3.9) a 94% HDI
+        if "ETI 89% lower" in effects.columns:
+            lower_column, upper_column = "ETI 89% lower", "ETI 89% upper"
+        else:
+            lower_column, upper_column = "HDI 3%", "HDI 97%"
         for cell_type, effect in effects.iterrows():
             rows.append(dict(covariate=key[len("effect_df_"):], cell_type=cell_type,
                              sccoda_log2_change=effect["Final Parameter"] / np.log(2),
-                             lower_89=effect["ETI 89% lower"] / np.log(2), upper_89=effect["ETI 89% upper"] / np.log(2),
+                             lower_89=effect[lower_column] / np.log(2), upper_89=effect[upper_column] / np.log(2),
                              inclusion_probability=effect["Inclusion probability"],
                              credible=bool(effect["Final Parameter"] != 0), acceptance_rate=acceptance_rate))
     return pd.DataFrame(rows)

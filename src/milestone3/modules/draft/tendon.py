@@ -2,11 +2,10 @@
 
 Not part of run_pipeline.ipynb; used by run_pipeline_draft_tendon.ipynb. Results go to outputs/draft/tendon/.
 
-The 8 tendon samples (one sample per group):
+The 6 tendon samples used (one sample per group; the 2 MRL/MpJ samples, VA005 and VA008, are left out):
     B6 neonatal  uninjured, 3 dpi, 14 dpi
     B6 adult     uninjured, 3 dpi, 14 dpi
-    MRL/MpJ      uninjured, 14 dpi
-Prediction to test: neonatal and MRL tendons (which heal better) shift like the public mouse regenerating
+Prediction to test: neonatal tendons (which heal better) shift like the public mouse regenerating
 studies, adult tendons like the public mouse scarring studies.
 
 Steps:
@@ -50,24 +49,23 @@ import pca
 import injury_response
 
 # ---------------- settings ----------------
-DATA_FOLDER = Path("/Users/alexandershih/Library/CloudStorage/OneDrive-ColumbiaUniversityIrvingMedicalCenter/"
-                   "Classes/STAT 4243GU - AI and Apps/STAT 4243 Project/data/Huang Lab scRNA-seq/VA001-008 counts")
+# private data, kept under data/ (ignored by Git) so the same path works on any computer
+DATA_FOLDER = preprocess_data.REPOSITORY / "data" / "Huang Lab scRNA-seq" / "VA001-008 counts"
 # sample: (strain group, days after injury)
 SAMPLES = {
     "VA001": ("B6 neonatal", 0), "VA002": ("B6 neonatal", 3), "VA006": ("B6 neonatal", 14),
     "VA003": ("B6 adult", 0), "VA004": ("B6 adult", 3), "VA007": ("B6 adult", 14),
-    "VA005": ("MRL", 0), "VA008": ("MRL", 14),
 }
-GROUPS = ["B6 neonatal", "B6 adult", "MRL"]
-ARMS = ["B6 neonatal 3 dpi", "B6 neonatal 14 dpi", "B6 adult 3 dpi", "B6 adult 14 dpi", "MRL 14 dpi"]
+GROUPS = ["B6 neonatal", "B6 adult"]
+ARMS = ["B6 neonatal 3 dpi", "B6 neonatal 14 dpi", "B6 adult 3 dpi", "B6 adult 14 dpi"]
 SAMPLE_NAMES = {sample: f"{group} {days} dpi" if days else f"{group} uninjured" for sample, (group, days) in SAMPLES.items()}
 ARM_ORDER = ["B6 neonatal uninjured", "B6 neonatal 3 dpi", "B6 neonatal 14 dpi", "B6 adult uninjured", "B6 adult 3 dpi",
-             "B6 adult 14 dpi", "MRL uninjured", "MRL 14 dpi"]
-EXPECTED = {"B6 neonatal": "regenerating", "MRL": "regenerating", "B6 adult": "scarring"}
+             "B6 adult 14 dpi"]
+EXPECTED = {"B6 neonatal": "regenerating", "B6 adult": "scarring"}
 EXAMPLE_CELL_TYPE = "fibroblast"
 ALL_CELLS = "all cells"
 MODELS = ["scGen", "PCA", "Discover"]
-# Scrublet is not reliable on very small samples (VA003 B6 adult uninjured, VA005 MRL uninjured), so their doublet
+# Scrublet is not reliable on very small samples (VA003 B6 adult uninjured), so their doublet
 # filter is skipped; the min-genes and mitochondrial thresholds stay the same.
 MIN_CELLS_FOR_DOUBLET_FILTER = 500        # cells before QC
 # a cell type needs scGen.MIN_CELLS (20) cells in both samples; against a small uninjured baseline this many is enough
@@ -111,7 +109,7 @@ def cell_information(obs):
 
 
 def load_and_qc():
-    """All 8 samples with the QC of preprocess_data (min genes, max mitochondrial %, Scrublet per sample)."""
+    """All 6 samples with the QC of preprocess_data (min genes, max mitochondrial %, Scrublet per sample)."""
     adata = ad.concat([read_sample(sample) for sample in SAMPLES], join="inner", merge="first")
     preprocess_data.add_qc_metrics(adata)
     preprocess_data.add_doublet_scores(adata)
@@ -168,7 +166,7 @@ def label_cells(adata):
 def to_matched_genes(adata):
     """The 9,583 genes of data/matched/ in the same order, re-normalised on them as match_genes does.
     A matched gene that tendon does not measure is set to 0."""
-    reference = ad.read_h5ad(next(match_genes.OUTPUT_FOLDER.glob("*_GSE153480.h5ad")), backed="r")
+    reference = ad.read_h5ad(next(match_genes.OUTPUT_FOLDER.glob("[!.]*_GSE153480.h5ad")), backed="r")
     gene_info = reference.var.copy()
     reference.file.close()
     position = adata.var_names.get_indexer(gene_info.index)          # -1 = not measured in tendon
@@ -348,7 +346,7 @@ def prediction_summary(direction_table):
 
 # ---------------- 5. scCODA (descriptive) ----------------
 def run_sccoda(tendon):
-    """One fit with all 8 samples: an effect per injured arm, each strain with its own uninjured mix.
+    """One fit with all 6 samples: an effect per injured arm, each strain with its own uninjured mix.
     One sample per group, so the results are descriptive only."""
     counts = pd.crosstab(tendon.obs["sample"], tendon.obs["cell_type"])
     rare = [t for t in counts.columns if counts[t].sum() < scCODA.MIN_CELLS_PER_TYPE or t in scCODA.LEFT_OUT_TYPES]
@@ -436,7 +434,7 @@ def plot_activation(activations, file_path):
         axis.set_title(model_name, fontweight="bold")
         figure.colorbar(image, cax=color_axis, label="activation A")
     figure.suptitle("Tendon: activation after injury per cell type and arm, against each strain's own uninjured sample\n"
-                    "(models fitted on the 6 public studies; grey = too few cells: 20 per sample, 10 in the small adult and MRL uninjured samples; one sample per group)", fontsize=10)
+                    "(models fitted on the 6 public studies; grey = too few cells: 20 per sample, 10 in the small adult uninjured sample; one sample per group)", fontsize=10)
     scGen.save_figure(figure, file_path)
     plt.close(figure)
 
@@ -470,7 +468,7 @@ def plot_directions(direction_table, model_name, file_path):
         axis.set_title(title, fontsize=9, fontweight="bold")
     figure.colorbar(image, cax=figure.add_subplot(grid[-1]), label="cosine (difference panel: colours stop at +-1)")
     figure.suptitle(f"{model_name}: tendon injury shift vs the public average injury directions (same cell type)\n"
-                    "prediction: neonatal and MRL closer to regenerating (red difference), adult closer to scarring (blue)",
+                    "prediction: neonatal closer to regenerating (red difference), adult closer to scarring (blue)",
                     fontsize=10)
     scGen.save_figure(figure, file_path)
     plt.close(figure)

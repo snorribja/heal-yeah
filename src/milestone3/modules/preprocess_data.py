@@ -357,5 +357,5 @@ def run(accessions=ACCESSIONS, rerun=False):
 
 def load(accession):
     """Read one preprocessed study back."""
-    path = next(OUTPUT_FOLDER.glob(f"*_{accession}.h5ad"))
+    path = next(OUTPUT_FOLDER.glob(f"[!.]*_{accession}.h5ad"))   # [!.] skips macOS "._" copies
     return ad.read_h5ad(path)
