@@ -1,0 +1,296 @@
+species,study,outcome,phase,cell_type,activation,model
+mouse,GSE135985,regenerating,late,endothelial,1.211474806981739,PCA
+mouse,GSE135985,regenerating,late,fibroblast,1.0885679583332575,PCA
+mouse,GSE135985,regenerating,late,macrophage,0.9330768107556522,PCA
+mouse,GSE135985,regenerating,late,mural,1.2419718114661178,PCA
+mouse,GSE135985,regenerating,mid,endothelial,1.188366989186229,PCA
+mouse,GSE135985,regenerating,mid,fibroblast,1.2000221700194647,PCA
+mouse,GSE135985,regenerating,mid,macrophage,0.8957040693496569,PCA
+mouse,GSE135985,regenerating,mid,mural,1.327268710330528,PCA
+mouse,GSE135985,scarring,late,fibroblast,1.2080862192787603,PCA
+mouse,GSE135985,scarring,late,macrophage,0.7704377258609036,PCA
+mouse,GSE135985,scarring,late,suprabasal_keratinocyte,0.7055256048081562,PCA
+mouse,GSE135985,scarring,mid,endothelial,1.2303630424044782,PCA
+mouse,GSE135985,scarring,mid,fibroblast,1.2560416224167843,PCA
+mouse,GSE135985,scarring,mid,macrophage,0.9341860257773219,PCA
+mouse,GSE135985,scarring,mid,mural,1.369507732548699,PCA
+mouse,GSE135985,scarring,mid,suprabasal_keratinocyte,0.7216359418853362,PCA
+zebrafish,GSE137971,regenerating,early,basal_keratinocyte,1.0175181785703544,PCA
+zebrafish,GSE137971,regenerating,early,fibroblast,1.7237101033840994,PCA
+zebrafish,GSE137971,regenerating,early,suprabasal_keratinocyte,0.5578205617169523,PCA
+zebrafish,GSE137971,regenerating,mid,basal_keratinocyte,0.9452220373622147,PCA
+zebrafish,GSE137971,regenerating,mid,fibroblast,1.8743136985666038,PCA
+zebrafish,GSE137971,regenerating,mid,suprabasal_keratinocyte,0.6728940113038689,PCA
+zebrafish,GSE145980,regenerating,early,cardiomyocyte,0.4041384500920683,PCA
+zebrafish,GSE145980,regenerating,early,endothelial,0.419260839309595,PCA
+zebrafish,GSE145980,regenerating,early,fibroblast,0.7076641813018935,PCA
+zebrafish,GSE145980,regenerating,early,macrophage,0.6491427127927648,PCA
+zebrafish,GSE145980,regenerating,late,b_cell,0.44867714585704827,PCA
+zebrafish,GSE145980,regenerating,late,cardiomyocyte,0.42881392500489807,PCA
+zebrafish,GSE145980,regenerating,late,endothelial,0.3136768109917137,PCA
+zebrafish,GSE145980,regenerating,late,fibroblast,0.28231635499813845,PCA
+zebrafish,GSE145980,regenerating,late,macrophage,0.47293789914130097,PCA
+zebrafish,GSE145980,regenerating,mid,b_cell,0.4371369681775111,PCA
+zebrafish,GSE145980,regenerating,mid,cardiomyocyte,0.36920304519049096,PCA
+zebrafish,GSE145980,regenerating,mid,endothelial,0.40598974694372353,PCA
+zebrafish,GSE145980,regenerating,mid,fibroblast,0.397156783969179,PCA
+zebrafish,GSE145980,regenerating,mid,macrophage,0.254852896262564,PCA
+mouse,GSE153480,regenerating,early,endothelial,0.7889913735188996,PCA
+mouse,GSE153480,regenerating,early,fibroblast,0.7026210843493144,PCA
+mouse,GSE153480,regenerating,early,macrophage,0.6471518804420542,PCA
+mouse,GSE153480,regenerating,early,mural,0.6272623697865485,PCA
+mouse,GSE153480,scarring,early,endothelial,0.4182253445396657,PCA
+mouse,GSE153480,scarring,early,fibroblast,0.5397748641494245,PCA
+mouse,GSE153480,scarring,early,macrophage,0.421770022283506,PCA
+mouse,GSE153480,scarring,early,mural,0.5656673698735628,PCA
+mouse,GSE153480,scarring,early,neutrophil,0.304952591372084,PCA
+mouse,GSE155678,regenerating,late,fibroblast,0.9129076174466549,PCA
+mouse,GSE155678,regenerating,late,macrophage,1.3033202829584685,PCA
+mouse,GSE155678,scarring,late,fibroblast,0.761132763934554,PCA
+mouse,GSE155678,scarring,late,macrophage,0.9026863951339802,PCA
+mouse,GSE155678,scarring,late,suprabasal_keratinocyte,0.4184915194516356,PCA
+mouse,GSE155678,scarring,mid,fibroblast,1.0642639529386935,PCA
+zebrafish,GSE306419,regenerating,early,basal_keratinocyte,0.4336386119650583,PCA
+zebrafish,GSE306419,regenerating,early,fibroblast,0.6228393621312851,PCA
+zebrafish,GSE306419,regenerating,early,macrophage,0.7527426474193752,PCA
+zebrafish,GSE306419,regenerating,early,t_nk_cell,0.3350645546247803,PCA
+zebrafish,GSE306419,regenerating,mid,basal_keratinocyte,0.26510915225273013,PCA
+zebrafish,GSE306419,regenerating,mid,fibroblast,0.6841877251189247,PCA
+zebrafish,GSE306419,regenerating,mid,macrophage,0.4951939574602957,PCA
+zebrafish,GSE306419,regenerating,mid,t_nk_cell,0.34052444584929115,PCA
+mouse,GSE135985,regenerating,late,endothelial,1.2114748069817391,pPCA
+mouse,GSE135985,regenerating,late,fibroblast,1.0885679583332575,pPCA
+mouse,GSE135985,regenerating,late,macrophage,0.9330768107556523,pPCA
+mouse,GSE135985,regenerating,late,mural,1.2419718114661178,pPCA
+mouse,GSE135985,regenerating,mid,endothelial,1.1883669891862292,pPCA
+mouse,GSE135985,regenerating,mid,fibroblast,1.2000221700194647,pPCA
+mouse,GSE135985,regenerating,mid,macrophage,0.8957040693496571,pPCA
+mouse,GSE135985,regenerating,mid,mural,1.327268710330528,pPCA
+mouse,GSE135985,scarring,late,fibroblast,1.2080862192787603,pPCA
+mouse,GSE135985,scarring,late,macrophage,0.7704377258609036,pPCA
+mouse,GSE135985,scarring,late,suprabasal_keratinocyte,0.7055256048081562,pPCA
+mouse,GSE135985,scarring,mid,endothelial,1.2303630424044785,pPCA
+mouse,GSE135985,scarring,mid,fibroblast,1.2560416224167845,pPCA
+mouse,GSE135985,scarring,mid,macrophage,0.9341860257773219,pPCA
+mouse,GSE135985,scarring,mid,mural,1.369507732548699,pPCA
+mouse,GSE135985,scarring,mid,suprabasal_keratinocyte,0.7216359418853364,pPCA
+zebrafish,GSE137971,regenerating,early,basal_keratinocyte,1.017518178570354,pPCA
+zebrafish,GSE137971,regenerating,early,fibroblast,1.7237101033840991,pPCA
+zebrafish,GSE137971,regenerating,early,suprabasal_keratinocyte,0.5578205617169523,pPCA
+zebrafish,GSE137971,regenerating,mid,basal_keratinocyte,0.9452220373622144,pPCA
+zebrafish,GSE137971,regenerating,mid,fibroblast,1.8743136985666038,pPCA
+zebrafish,GSE137971,regenerating,mid,suprabasal_keratinocyte,0.6728940113038688,pPCA
+zebrafish,GSE145980,regenerating,early,cardiomyocyte,0.4041384500920683,pPCA
+zebrafish,GSE145980,regenerating,early,endothelial,0.41926083930959485,pPCA
+zebrafish,GSE145980,regenerating,early,fibroblast,0.7076641813018933,pPCA
+zebrafish,GSE145980,regenerating,early,macrophage,0.649142712792765,pPCA
+zebrafish,GSE145980,regenerating,late,b_cell,0.4486771458570482,pPCA
+zebrafish,GSE145980,regenerating,late,cardiomyocyte,0.4288139250048979,pPCA
+zebrafish,GSE145980,regenerating,late,endothelial,0.31367681099171374,pPCA
+zebrafish,GSE145980,regenerating,late,fibroblast,0.2823163549981384,pPCA
+zebrafish,GSE145980,regenerating,late,macrophage,0.47293789914130085,pPCA
+zebrafish,GSE145980,regenerating,mid,b_cell,0.4371369681775111,pPCA
+zebrafish,GSE145980,regenerating,mid,cardiomyocyte,0.3692030451904912,pPCA
+zebrafish,GSE145980,regenerating,mid,endothelial,0.4059897469437234,pPCA
+zebrafish,GSE145980,regenerating,mid,fibroblast,0.39715678396917886,pPCA
+zebrafish,GSE145980,regenerating,mid,macrophage,0.2548528962625641,pPCA
+mouse,GSE153480,regenerating,early,endothelial,0.7889913735188994,pPCA
+mouse,GSE153480,regenerating,early,fibroblast,0.7026210843493145,pPCA
+mouse,GSE153480,regenerating,early,macrophage,0.6471518804420542,pPCA
+mouse,GSE153480,regenerating,early,mural,0.6272623697865485,pPCA
+mouse,GSE153480,scarring,early,endothelial,0.4182253445396657,pPCA
+mouse,GSE153480,scarring,early,fibroblast,0.5397748641494247,pPCA
+mouse,GSE153480,scarring,early,macrophage,0.42177002228350624,pPCA
+mouse,GSE153480,scarring,early,mural,0.5656673698735628,pPCA
+mouse,GSE153480,scarring,early,neutrophil,0.30495259137208414,pPCA
+mouse,GSE155678,regenerating,late,fibroblast,0.9129076174466547,pPCA
+mouse,GSE155678,regenerating,late,macrophage,1.303320282958469,pPCA
+mouse,GSE155678,scarring,late,fibroblast,0.761132763934554,pPCA
+mouse,GSE155678,scarring,late,macrophage,0.9026863951339802,pPCA
+mouse,GSE155678,scarring,late,suprabasal_keratinocyte,0.41849151945163554,pPCA
+mouse,GSE155678,scarring,mid,fibroblast,1.0642639529386937,pPCA
+zebrafish,GSE306419,regenerating,early,basal_keratinocyte,0.4336386119650584,pPCA
+zebrafish,GSE306419,regenerating,early,fibroblast,0.6228393621312852,pPCA
+zebrafish,GSE306419,regenerating,early,macrophage,0.752742647419375,pPCA
+zebrafish,GSE306419,regenerating,early,t_nk_cell,0.3350645546247804,pPCA
+zebrafish,GSE306419,regenerating,mid,basal_keratinocyte,0.26510915225273013,pPCA
+zebrafish,GSE306419,regenerating,mid,fibroblast,0.684187725118925,pPCA
+zebrafish,GSE306419,regenerating,mid,macrophage,0.4951939574602956,pPCA
+zebrafish,GSE306419,regenerating,mid,t_nk_cell,0.3405244458492913,pPCA
+mouse,GSE135985,regenerating,late,endothelial,0.6540369833860649,scGen
+mouse,GSE135985,regenerating,late,fibroblast,0.654049065123557,scGen
+mouse,GSE135985,regenerating,late,macrophage,0.7498441143364576,scGen
+mouse,GSE135985,regenerating,late,mural,0.6547846320515783,scGen
+mouse,GSE135985,regenerating,mid,endothelial,0.6879877011815294,scGen
+mouse,GSE135985,regenerating,mid,fibroblast,0.7056920543571144,scGen
+mouse,GSE135985,regenerating,mid,macrophage,0.7119066343185646,scGen
+mouse,GSE135985,regenerating,mid,mural,0.7397709443524598,scGen
+mouse,GSE135985,scarring,late,fibroblast,0.7335896922462978,scGen
+mouse,GSE135985,scarring,late,macrophage,0.7071463675291916,scGen
+mouse,GSE135985,scarring,late,suprabasal_keratinocyte,0.59497756163755,scGen
+mouse,GSE135985,scarring,mid,endothelial,0.6616012545916464,scGen
+mouse,GSE135985,scarring,mid,fibroblast,0.7513975656371709,scGen
+mouse,GSE135985,scarring,mid,macrophage,0.7524682183967316,scGen
+mouse,GSE135985,scarring,mid,mural,0.7397945964614651,scGen
+mouse,GSE135985,scarring,mid,suprabasal_keratinocyte,0.5978859132180462,scGen
+zebrafish,GSE137971,regenerating,early,basal_keratinocyte,0.8346842536041859,scGen
+zebrafish,GSE137971,regenerating,early,fibroblast,1.1318154948552692,scGen
+zebrafish,GSE137971,regenerating,early,suprabasal_keratinocyte,0.5022162881860334,scGen
+zebrafish,GSE137971,regenerating,mid,basal_keratinocyte,0.7868433007351897,scGen
+zebrafish,GSE137971,regenerating,mid,fibroblast,1.1584660001693043,scGen
+zebrafish,GSE137971,regenerating,mid,suprabasal_keratinocyte,0.5903263133954509,scGen
+zebrafish,GSE145980,regenerating,early,cardiomyocyte,0.40335967923689464,scGen
+zebrafish,GSE145980,regenerating,early,endothelial,0.3693813876635118,scGen
+zebrafish,GSE145980,regenerating,early,fibroblast,0.46091294364215235,scGen
+zebrafish,GSE145980,regenerating,early,macrophage,0.4630886931698967,scGen
+zebrafish,GSE145980,regenerating,late,b_cell,0.3814356037696719,scGen
+zebrafish,GSE145980,regenerating,late,cardiomyocyte,0.3851565649276758,scGen
+zebrafish,GSE145980,regenerating,late,endothelial,0.3476162394122305,scGen
+zebrafish,GSE145980,regenerating,late,fibroblast,0.3024783099568609,scGen
+zebrafish,GSE145980,regenerating,late,macrophage,0.4184129381331216,scGen
+zebrafish,GSE145980,regenerating,mid,b_cell,0.34667090468171946,scGen
+zebrafish,GSE145980,regenerating,mid,cardiomyocyte,0.3414557405118977,scGen
+zebrafish,GSE145980,regenerating,mid,endothelial,0.344657705283801,scGen
+zebrafish,GSE145980,regenerating,mid,fibroblast,0.3163463014893132,scGen
+zebrafish,GSE145980,regenerating,mid,macrophage,0.25341307599514185,scGen
+mouse,GSE153480,regenerating,early,endothelial,0.4563631315050629,scGen
+mouse,GSE153480,regenerating,early,fibroblast,0.5016237142795574,scGen
+mouse,GSE153480,regenerating,early,macrophage,0.522887417971541,scGen
+mouse,GSE153480,regenerating,early,mural,0.4647102263309373,scGen
+mouse,GSE153480,scarring,early,endothelial,0.28310428244075986,scGen
+mouse,GSE153480,scarring,early,fibroblast,0.45003069728969436,scGen
+mouse,GSE153480,scarring,early,macrophage,0.4019655227654023,scGen
+mouse,GSE153480,scarring,early,mural,0.36661106100753715,scGen
+mouse,GSE153480,scarring,early,neutrophil,0.3125237248343035,scGen
+mouse,GSE155678,regenerating,late,fibroblast,0.6034108149123393,scGen
+mouse,GSE155678,regenerating,late,macrophage,0.900705245529259,scGen
+mouse,GSE155678,scarring,late,fibroblast,0.5094202458631433,scGen
+mouse,GSE155678,scarring,late,macrophage,0.7163328316473057,scGen
+mouse,GSE155678,scarring,late,suprabasal_keratinocyte,0.4661302697328603,scGen
+mouse,GSE155678,scarring,mid,fibroblast,0.6797623981096652,scGen
+zebrafish,GSE306419,regenerating,early,basal_keratinocyte,0.3300504123746691,scGen
+zebrafish,GSE306419,regenerating,early,fibroblast,0.4952427681968206,scGen
+zebrafish,GSE306419,regenerating,early,macrophage,0.6836673932006888,scGen
+zebrafish,GSE306419,regenerating,early,t_nk_cell,0.3056693357252765,scGen
+zebrafish,GSE306419,regenerating,mid,basal_keratinocyte,0.24607306156127084,scGen
+zebrafish,GSE306419,regenerating,mid,fibroblast,0.5104726612163888,scGen
+zebrafish,GSE306419,regenerating,mid,macrophage,0.47925972150241924,scGen
+zebrafish,GSE306419,regenerating,mid,t_nk_cell,0.26993666891762663,scGen
+mouse,GSE135985,regenerating,late,endothelial,1.0683573798432409,scVI
+mouse,GSE135985,regenerating,late,fibroblast,1.1485857758597986,scVI
+mouse,GSE135985,regenerating,late,macrophage,1.0794934794143822,scVI
+mouse,GSE135985,regenerating,late,mural,1.1475813060174376,scVI
+mouse,GSE135985,regenerating,mid,endothelial,1.1268135492007418,scVI
+mouse,GSE135985,regenerating,mid,fibroblast,1.2806666034577736,scVI
+mouse,GSE135985,regenerating,mid,macrophage,0.9993823370764136,scVI
+mouse,GSE135985,regenerating,mid,mural,1.2586440176049531,scVI
+mouse,GSE135985,scarring,late,fibroblast,1.2658144771168707,scVI
+mouse,GSE135985,scarring,late,macrophage,1.0362596922941074,scVI
+mouse,GSE135985,scarring,late,suprabasal_keratinocyte,0.940731679404208,scVI
+mouse,GSE135985,scarring,mid,endothelial,1.1829124592640166,scVI
+mouse,GSE135985,scarring,mid,fibroblast,1.2938266518539479,scVI
+mouse,GSE135985,scarring,mid,macrophage,1.1047514979938693,scVI
+mouse,GSE135985,scarring,mid,mural,1.381078829736283,scVI
+mouse,GSE135985,scarring,mid,suprabasal_keratinocyte,0.9369098743862472,scVI
+zebrafish,GSE137971,regenerating,early,basal_keratinocyte,1.016921648810397,scVI
+zebrafish,GSE137971,regenerating,early,fibroblast,2.0860320431675836,scVI
+zebrafish,GSE137971,regenerating,early,suprabasal_keratinocyte,0.6570187070297813,scVI
+zebrafish,GSE137971,regenerating,mid,basal_keratinocyte,1.0457321257925127,scVI
+zebrafish,GSE137971,regenerating,mid,fibroblast,2.1415117481659833,scVI
+zebrafish,GSE137971,regenerating,mid,suprabasal_keratinocyte,0.8098456849154457,scVI
+zebrafish,GSE145980,regenerating,early,cardiomyocyte,0.5785522432579848,scVI
+zebrafish,GSE145980,regenerating,early,endothelial,0.5717010144330316,scVI
+zebrafish,GSE145980,regenerating,early,fibroblast,0.8242352404797252,scVI
+zebrafish,GSE145980,regenerating,early,macrophage,0.8370106491323771,scVI
+zebrafish,GSE145980,regenerating,late,b_cell,0.5797229659851315,scVI
+zebrafish,GSE145980,regenerating,late,cardiomyocyte,0.4949042035940936,scVI
+zebrafish,GSE145980,regenerating,late,endothelial,0.6020798321786756,scVI
+zebrafish,GSE145980,regenerating,late,fibroblast,0.42040272022057235,scVI
+zebrafish,GSE145980,regenerating,late,macrophage,0.5593519028452243,scVI
+zebrafish,GSE145980,regenerating,mid,b_cell,0.4591417915073306,scVI
+zebrafish,GSE145980,regenerating,mid,cardiomyocyte,0.3795433404037504,scVI
+zebrafish,GSE145980,regenerating,mid,endothelial,0.367695922106195,scVI
+zebrafish,GSE145980,regenerating,mid,fibroblast,0.39156004270676054,scVI
+zebrafish,GSE145980,regenerating,mid,macrophage,0.287816710416304,scVI
+mouse,GSE153480,regenerating,early,endothelial,0.6963803446386183,scVI
+mouse,GSE153480,regenerating,early,fibroblast,0.7014626073110063,scVI
+mouse,GSE153480,regenerating,early,macrophage,0.8177679417626049,scVI
+mouse,GSE153480,regenerating,early,mural,0.6016441761298797,scVI
+mouse,GSE153480,scarring,early,endothelial,0.4654042770791695,scVI
+mouse,GSE153480,scarring,early,fibroblast,0.6306726066761974,scVI
+mouse,GSE153480,scarring,early,macrophage,0.5027652940268523,scVI
+mouse,GSE153480,scarring,early,mural,0.6282025118790484,scVI
+mouse,GSE153480,scarring,early,neutrophil,0.30177899535779257,scVI
+mouse,GSE155678,regenerating,late,fibroblast,0.9757826737092833,scVI
+mouse,GSE155678,regenerating,late,macrophage,1.4677852536630644,scVI
+mouse,GSE155678,scarring,late,fibroblast,0.8329922818202032,scVI
+mouse,GSE155678,scarring,late,macrophage,1.0732239834846637,scVI
+mouse,GSE155678,scarring,late,suprabasal_keratinocyte,0.47221082125225705,scVI
+mouse,GSE155678,scarring,mid,fibroblast,1.0731531008226816,scVI
+zebrafish,GSE306419,regenerating,early,basal_keratinocyte,0.3869221492921302,scVI
+zebrafish,GSE306419,regenerating,early,fibroblast,0.731994688687168,scVI
+zebrafish,GSE306419,regenerating,early,macrophage,0.8068985620506385,scVI
+zebrafish,GSE306419,regenerating,early,t_nk_cell,0.3229140009883614,scVI
+zebrafish,GSE306419,regenerating,mid,basal_keratinocyte,0.307211772983315,scVI
+zebrafish,GSE306419,regenerating,mid,fibroblast,0.7732843285303712,scVI
+zebrafish,GSE306419,regenerating,mid,macrophage,0.45621939304472947,scVI
+zebrafish,GSE306419,regenerating,mid,t_nk_cell,0.3021076375495956,scVI
+mouse,GSE135985,regenerating,late,endothelial,1.8593977071253622,DisCoVR z
+mouse,GSE135985,regenerating,late,fibroblast,1.7771070524495272,DisCoVR z
+mouse,GSE135985,regenerating,late,macrophage,1.7478942660310504,DisCoVR z
+mouse,GSE135985,regenerating,late,mural,1.7660985198532144,DisCoVR z
+mouse,GSE135985,regenerating,mid,endothelial,2.100216765272223,DisCoVR z
+mouse,GSE135985,regenerating,mid,fibroblast,2.1003658757164096,DisCoVR z
+mouse,GSE135985,regenerating,mid,macrophage,1.3038897995951928,DisCoVR z
+mouse,GSE135985,regenerating,mid,mural,2.220303126309307,DisCoVR z
+mouse,GSE135985,scarring,late,fibroblast,1.9108564644346153,DisCoVR z
+mouse,GSE135985,scarring,late,macrophage,1.3951153462458092,DisCoVR z
+mouse,GSE135985,scarring,late,suprabasal_keratinocyte,1.230295787181168,DisCoVR z
+mouse,GSE135985,scarring,mid,endothelial,2.0689780484948677,DisCoVR z
+mouse,GSE135985,scarring,mid,fibroblast,2.065027104414046,DisCoVR z
+mouse,GSE135985,scarring,mid,macrophage,1.502875754518678,DisCoVR z
+mouse,GSE135985,scarring,mid,mural,2.159384462043685,DisCoVR z
+mouse,GSE135985,scarring,mid,suprabasal_keratinocyte,1.0825086730707107,DisCoVR z
+zebrafish,GSE137971,regenerating,early,basal_keratinocyte,1.832828279157133,DisCoVR z
+zebrafish,GSE137971,regenerating,early,fibroblast,2.805895956109962,DisCoVR z
+zebrafish,GSE137971,regenerating,early,suprabasal_keratinocyte,0.5250816608540403,DisCoVR z
+zebrafish,GSE137971,regenerating,mid,basal_keratinocyte,1.6923624460541684,DisCoVR z
+zebrafish,GSE137971,regenerating,mid,fibroblast,3.6160131454831057,DisCoVR z
+zebrafish,GSE137971,regenerating,mid,suprabasal_keratinocyte,0.6709164154460016,DisCoVR z
+zebrafish,GSE145980,regenerating,early,cardiomyocyte,0.8305270442273973,DisCoVR z
+zebrafish,GSE145980,regenerating,early,endothelial,0.5749683513085138,DisCoVR z
+zebrafish,GSE145980,regenerating,early,fibroblast,0.8833857476016748,DisCoVR z
+zebrafish,GSE145980,regenerating,early,macrophage,0.6898643494653075,DisCoVR z
+zebrafish,GSE145980,regenerating,late,b_cell,0.36981193130445217,DisCoVR z
+zebrafish,GSE145980,regenerating,late,cardiomyocyte,0.5769573928631492,DisCoVR z
+zebrafish,GSE145980,regenerating,late,endothelial,0.29667672107075044,DisCoVR z
+zebrafish,GSE145980,regenerating,late,fibroblast,0.28922337664707326,DisCoVR z
+zebrafish,GSE145980,regenerating,late,macrophage,0.4155859318157098,DisCoVR z
+zebrafish,GSE145980,regenerating,mid,b_cell,0.3754417409253956,DisCoVR z
+zebrafish,GSE145980,regenerating,mid,cardiomyocyte,0.35038669876317863,DisCoVR z
+zebrafish,GSE145980,regenerating,mid,endothelial,0.42357930007356676,DisCoVR z
+zebrafish,GSE145980,regenerating,mid,fibroblast,0.36436890192609694,DisCoVR z
+zebrafish,GSE145980,regenerating,mid,macrophage,0.2207653945244313,DisCoVR z
+mouse,GSE153480,regenerating,early,endothelial,0.7853209880939663,DisCoVR z
+mouse,GSE153480,regenerating,early,fibroblast,0.8330268708728608,DisCoVR z
+mouse,GSE153480,regenerating,early,macrophage,0.755479894357424,DisCoVR z
+mouse,GSE153480,regenerating,early,mural,0.6676373328760771,DisCoVR z
+mouse,GSE153480,scarring,early,endothelial,0.5507481802487828,DisCoVR z
+mouse,GSE153480,scarring,early,fibroblast,0.6309760713826408,DisCoVR z
+mouse,GSE153480,scarring,early,macrophage,0.5418627424782423,DisCoVR z
+mouse,GSE153480,scarring,early,mural,0.6208594891126772,DisCoVR z
+mouse,GSE153480,scarring,early,neutrophil,0.3965651033852266,DisCoVR z
+mouse,GSE155678,regenerating,late,fibroblast,1.2542447527931044,DisCoVR z
+mouse,GSE155678,regenerating,late,macrophage,1.1520677391129905,DisCoVR z
+mouse,GSE155678,scarring,late,fibroblast,1.0732430447130517,DisCoVR z
+mouse,GSE155678,scarring,late,macrophage,0.9402058352888946,DisCoVR z
+mouse,GSE155678,scarring,late,suprabasal_keratinocyte,0.43724826481690304,DisCoVR z
+mouse,GSE155678,scarring,mid,fibroblast,1.4294429364021908,DisCoVR z
+zebrafish,GSE306419,regenerating,early,basal_keratinocyte,0.38665531660370245,DisCoVR z
+zebrafish,GSE306419,regenerating,early,fibroblast,0.8386308121547694,DisCoVR z
+zebrafish,GSE306419,regenerating,early,macrophage,0.9664666374604427,DisCoVR z
+zebrafish,GSE306419,regenerating,early,t_nk_cell,0.4627737922981825,DisCoVR z
+zebrafish,GSE306419,regenerating,mid,basal_keratinocyte,0.27393847929772774,DisCoVR z
+zebrafish,GSE306419,regenerating,mid,fibroblast,0.9924874197240731,DisCoVR z
+zebrafish,GSE306419,regenerating,mid,macrophage,0.5156548374101428,DisCoVR z
+zebrafish,GSE306419,regenerating,mid,t_nk_cell,0.3204628027382789,DisCoVR z

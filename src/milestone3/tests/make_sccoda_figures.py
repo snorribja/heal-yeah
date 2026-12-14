@@ -200,13 +200,22 @@ ARMS = [("zebrafish_regenerating", "Zebrafish regenerating", "#2a9d55"),
         ("mouse_scarring", "Mouse scarring", "#c8632b")]
 TISSUE_MARKERS = {"heart": "o", "fin": "^", "digit_tip": "^", "skin": "s"}
 
-cell_types = sorted(pooled["cell_type"].unique())
+# row order: cell types whose pooled change is not zero in at least one arm go on top, sorted by the size of
+# the zebrafish change (then the largest mouse change); the unchanged cell types follow in alphabetical order
+arms_only = pooled[pooled["comparison"].isin([comparison for comparison, _, _ in ARMS])]
+change_table = arms_only.pivot(index="cell_type", columns="comparison", values="sccoda_log2_change").abs()
+change_table["largest_change"] = change_table.max(axis=1)
+changed = change_table[change_table["largest_change"] > 0]
+changed = changed.sort_values(["zebrafish_regenerating", "largest_change"], ascending=False)
+unchanged = sorted(change_table.index[change_table["largest_change"] == 0])
+cell_types = list(changed.index) + unchanged
 row_of = {name: row for row, name in enumerate(cell_types)}
 
 figure, axes = plt.subplots(1, 3, figsize=(11, 5.6), sharey=True, gridspec_kw=dict(wspace=0.08))
 for axis, (comparison, title, color) in zip(axes, ARMS):
     arm = pooled[pooled["comparison"] == comparison]
     axis.axvline(0, color="#999999", linewidth=1)
+    axis.axhline(len(changed) - 0.5, color="#bbbbbb", linewidth=0.8, linestyle="--")   # changed above, unchanged below
     for _, row in arm.iterrows():
         y = row_of[row["cell_type"]]
         axis.errorbar(row["sccoda_log2_change"], y,
@@ -228,9 +237,9 @@ axes[0].invert_yaxis()
 
 legend_handles = [
     plt.Line2D([], [], marker="o", color="#555555", linewidth=2, label="pooled estimate with 89% interval"),
-    plt.Line2D([], [], marker="o", linestyle="", color="#999999", alpha=0.6, label="heart"),
-    plt.Line2D([], [], marker="^", linestyle="", color="#999999", alpha=0.6, label="fin / digit tip"),
-    plt.Line2D([], [], marker="s", linestyle="", color="#999999", alpha=0.6, label="skin"),
+    plt.Line2D([], [], marker="o", linestyle="", color="#999999", alpha=0.6, label="single study: heart"),
+    plt.Line2D([], [], marker="^", linestyle="", color="#999999", alpha=0.6, label="single study: fin / digit tip"),
+    plt.Line2D([], [], marker="s", linestyle="", color="#999999", alpha=0.6, label="single study: skin"),
 ]
 figure.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=4, frameon=False, fontsize=8.5)
 figure.savefig(FIGURE_FOLDER / "sccoda_pooled_three_tissues.png", dpi=200, bbox_inches="tight")

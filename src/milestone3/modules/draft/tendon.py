@@ -221,6 +221,7 @@ def load_models(folder=MODEL_FOLDER):
     part = saved["Discover"]
     model = discover.Discover()
     model.genes, model.conditions = part["genes"], part["conditions"]
+    model.levels = {"species": part["conditions"]}
     model.network = discover.Network(len(model.genes), len(model.conditions)).to(discover.DEVICE)
     model.network.load_state_dict(part["weights"])
     model.adversary = discover.Adversary(len(model.genes), len(model.conditions)).to(discover.DEVICE)

@@ -1,0 +1,27 @@
+{
+ "references": [
+  "fibroblast",
+  "endothelial",
+  "mural"
+ ],
+ "accessions": [
+  "GSE145980",
+  "GSE137971",
+  "GSE306419",
+  "GSE153480",
+  "GSE135985",
+  "GSE155678"
+ ],
+ "min_mean_percent": 2.0,
+ "expected_to_change": [
+  "macrophage",
+  "neutrophil",
+  "t_nk_cell",
+  "b_cell",
+  "dendritic_cell",
+  "erythroid",
+  "basal_keratinocyte",
+  "suprabasal_keratinocyte",
+  "blastema_progenitor"
+ ]
+}

@@ -1,0 +1,16 @@
+tissue,cell_type,zebrafish injured (all cells),zebrafish uninjured (all cells),mouse regenerating injured (all cells),mouse regenerating uninjured (all cells),mouse scarring injured (all cells),mouse scarring uninjured (all cells),included,reason dropped
+appendage,basal_keratinocyte,6951,2684,0,0,0,0,False,no injured or uninjured cells in mouse regenerating; no injured or uninjured cells in mouse scarring
+appendage,blastema_progenitor,0,0,1,1,22,1,False,"no injured or uninjured cells in zebrafish; mouse regenerating: fewer than 10 injured or uninjured cells in every injury phase (1 injured, 1 uninjured in total); mouse scarring: fewer than 10 injured or uninjured cells in every injury phase (22 injured, 1 uninjured in total)"
+appendage,dendritic_cell,0,0,143,117,180,117,False,no injured or uninjured cells in zebrafish
+appendage,endothelial,0,0,869,1759,232,1759,False,no injured or uninjured cells in zebrafish
+appendage,erythroid,0,0,303,7,47,7,False,"no injured or uninjured cells in zebrafish; mouse regenerating: fewer than 10 injured or uninjured cells in every injury phase (303 injured, 7 uninjured in total); mouse scarring: fewer than 10 injured or uninjured cells in every injury phase (47 injured, 7 uninjured in total)"
+appendage,fibroblast,4348,266,1281,2065,872,2065,True,
+appendage,lymphatic_endothelial,0,0,6,33,87,33,False,"no injured or uninjured cells in zebrafish; mouse regenerating: fewer than 10 injured or uninjured cells in every injury phase (6 injured, 33 uninjured in total)"
+appendage,macrophage,748,48,1561,159,892,159,True,
+appendage,mural,0,0,386,2330,253,2330,False,no injured or uninjured cells in zebrafish
+appendage,neutrophil,0,0,56,3,1480,3,False,"no injured or uninjured cells in zebrafish; mouse regenerating: fewer than 10 injured or uninjured cells in every injury phase (56 injured, 3 uninjured in total); mouse scarring: fewer than 10 injured or uninjured cells in every injury phase (1480 injured, 3 uninjured in total)"
+appendage,osteo_chondro,427,0,41,1,29,1,False,"no uninjured cells in zebrafish; mouse regenerating: fewer than 10 injured or uninjured cells in every injury phase (41 injured, 1 uninjured in total); mouse scarring: fewer than 10 injured or uninjured cells in every injury phase (29 injured, 1 uninjured in total)"
+appendage,pigment,42,6,0,0,0,0,False,"zebrafish: fewer than 10 injured or uninjured cells in every injury phase (42 injured, 6 uninjured in total); no injured or uninjured cells in mouse regenerating; no injured or uninjured cells in mouse scarring"
+appendage,schwann_neural,0,0,78,74,55,74,False,no injured or uninjured cells in zebrafish
+appendage,suprabasal_keratinocyte,803,1266,25,389,1231,389,True,
+appendage,t_nk_cell,0,0,45,48,544,48,False,no injured or uninjured cells in zebrafish

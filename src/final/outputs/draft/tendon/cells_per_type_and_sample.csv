@@ -1,0 +1,14 @@
+cell_type,B6 neonatal uninjured,B6 neonatal 3 dpi,B6 neonatal 14 dpi,B6 adult uninjured,B6 adult 3 dpi,B6 adult 14 dpi
+b_cell,7,183,28,0,26,21
+blastema_progenitor,33,140,113,0,5,18
+dendritic_cell,4,226,55,0,154,54
+endothelial,302,185,233,66,33,106
+erythroid,24,420,48,0,10,20
+fibroblast,2265,3064,5725,16,272,3021
+macrophage,243,3402,1343,3,2225,892
+mouse_only_27,68,117,17,15,0,2
+mural,88,317,223,2,3,106
+neutrophil,12,1930,54,1,2338,164
+schwann_neural,863,111,268,1,0,57
+suprabasal_keratinocyte,0,44,14,0,0,236
+t_nk_cell,24,346,169,0,77,75

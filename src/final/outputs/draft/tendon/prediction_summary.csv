@@ -1,0 +1,13 @@
+model,arm,expected,cell_types,closer_to_regenerating,median_regenerating_minus_scarring,all_cells_regenerating_minus_scarring
+scGen,B6 neonatal 3 dpi,regenerating,4,2,0.01737354380104486,-0.04465552585427701
+scGen,B6 neonatal 14 dpi,regenerating,4,1,-0.013481678702025053,0.10443598130923526
+scGen,B6 adult 3 dpi,scarring,2,1,0.04461411063276269,-0.10179494732353012
+scGen,B6 adult 14 dpi,scarring,2,1,0.0030115589904934903,0.07974226753838742
+PCA,B6 neonatal 3 dpi,regenerating,4,2,0.028700828503223114,-0.0315351757505265
+PCA,B6 neonatal 14 dpi,regenerating,4,2,0.002183824348442469,0.024178479439693035
+PCA,B6 adult 3 dpi,scarring,2,1,0.02122848379725334,-0.12591842843932183
+PCA,B6 adult 14 dpi,scarring,2,0,-0.03200866998120844,-0.02902473004556172
+Discover,B6 neonatal 3 dpi,regenerating,4,3,0.07392276664007186,-0.011513743500175089
+Discover,B6 neonatal 14 dpi,regenerating,4,0,-0.12069356006693575,-0.11624922299560292
+Discover,B6 adult 3 dpi,scarring,2,2,0.17742643655773194,-0.021683924019535006
+Discover,B6 adult 14 dpi,scarring,2,0,-0.049683583843561974,-0.08018418670235905

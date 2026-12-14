@@ -1,0 +1,37 @@
+run,tissue,comparison,mean,count
+Discover (species + tissue),appendage,mouse regenerating vs mouse scarring,0.9155787825584412,1
+Discover (species + tissue),appendage,zebrafish vs mouse regenerating,0.3323153853416443,1
+Discover (species + tissue),appendage,zebrafish vs mouse scarring,0.4225752353668213,1
+Discover (species + tissue),heart,mouse regenerating vs mouse scarring,0.10656463416914146,3
+Discover (species + tissue),heart,zebrafish vs mouse regenerating,0.4065101047356923,3
+Discover (species + tissue),heart,zebrafish vs mouse scarring,0.5843169391155243,3
+Discover (species + tissue),skin,mouse regenerating vs mouse scarring,0.961891257762909,5
+Discover (species + tissue),skin,zebrafish vs mouse regenerating,0.2072558682411909,5
+Discover (species + tissue),skin,zebrafish vs mouse scarring,0.21635806784033776,5
+Discover (species),appendage,mouse regenerating vs mouse scarring,0.8277188539505005,1
+Discover (species),appendage,zebrafish vs mouse regenerating,0.662283182144165,1
+Discover (species),appendage,zebrafish vs mouse scarring,0.35891300439834595,1
+Discover (species),heart,mouse regenerating vs mouse scarring,-0.08372982343037923,3
+Discover (species),heart,zebrafish vs mouse regenerating,0.4290180007616679,3
+Discover (species),heart,zebrafish vs mouse scarring,0.056620590311164655,3
+Discover (species),skin,mouse regenerating vs mouse scarring,0.9575483798980713,5
+Discover (species),skin,zebrafish vs mouse regenerating,0.2442405104637146,5
+Discover (species),skin,zebrafish vs mouse scarring,0.293176132440567,5
+Discover (tissue),appendage,mouse regenerating vs mouse scarring,0.8602574467658997,1
+Discover (tissue),appendage,zebrafish vs mouse regenerating,0.30215877294540405,1
+Discover (tissue),appendage,zebrafish vs mouse scarring,0.26123225688934326,1
+Discover (tissue),heart,mouse regenerating vs mouse scarring,0.00639801099896431,3
+Discover (tissue),heart,zebrafish vs mouse regenerating,0.17489029094576836,3
+Discover (tissue),heart,zebrafish vs mouse scarring,0.26605093479156494,3
+Discover (tissue),skin,mouse regenerating vs mouse scarring,0.9517057418823243,5
+Discover (tissue),skin,zebrafish vs mouse regenerating,0.04932451695203781,5
+Discover (tissue),skin,zebrafish vs mouse scarring,0.1384399554692209,5
+"Discover (tissue, species covariate)",appendage,mouse regenerating vs mouse scarring,0.9107791185379028,1
+"Discover (tissue, species covariate)",appendage,zebrafish vs mouse regenerating,0.009450137615203857,1
+"Discover (tissue, species covariate)",appendage,zebrafish vs mouse scarring,-0.13660195469856262,1
+"Discover (tissue, species covariate)",heart,mouse regenerating vs mouse scarring,0.05520793003961444,3
+"Discover (tissue, species covariate)",heart,zebrafish vs mouse regenerating,-0.1993316039443016,3
+"Discover (tissue, species covariate)",heart,zebrafish vs mouse scarring,0.38297392924626666,3
+"Discover (tissue, species covariate)",skin,mouse regenerating vs mouse scarring,0.9162921190261841,5
+"Discover (tissue, species covariate)",skin,zebrafish vs mouse regenerating,0.005734668672084808,5
+"Discover (tissue, species covariate)",skin,zebrafish vs mouse scarring,0.03430032581090927,5

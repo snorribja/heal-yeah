@@ -65,7 +65,8 @@ species_colors = {"mouse": "#7a4fa3", "zebrafish": "#2a9d55"}
 order = np.random.default_rng(SEED).permutation(len(coordinates))     # mix the points so no group is hidden
 shuffled = coordinates.iloc[order]
 
-figure, axes = plt.subplots(2, 3, figsize=(12, 7.6), gridspec_kw=dict(wspace=0.05, hspace=0.12))
+# narrow layout (for the poster): no legends on the right; both legends sit under the grid instead
+figure, axes = plt.subplots(2, 3, figsize=(8.6, 5.7), gridspec_kw=dict(wspace=0.05, hspace=0.12))
 for column, model_name in enumerate(MODELS):
     for row, (color_column, colors) in enumerate([("species", species_colors), ("cell_type_plot", type_colors)]):
         axis = axes[row, column]
@@ -79,7 +80,12 @@ for column, model_name in enumerate(MODELS):
             axis.set_title(f"{model_name}\nspecies accuracy {species_accuracy[model_name]:.2f}", fontsize=10)
         if column == 0:
             axis.set_ylabel("colored by species" if row == 0 else "colored by cell type", fontsize=10)
-        if column == len(MODELS) - 1:
-            axis.legend(loc="center left", bbox_to_anchor=(1.02, 0.5), frameon=False, markerscale=6, fontsize=8,
-                        ncol=1 if row == 0 else 2)
-figure.savefig(FIGURE_FOLDER / "latent_umaps.png", dpi=200, bbox_inches="tight")
+
+# legends under the grid: species on the left, cell type (4 columns) on the right
+species_handles, species_labels = axes[0, 0].get_legend_handles_labels()
+type_handles, type_labels = axes[1, 0].get_legend_handles_labels()
+figure.legend(species_handles, species_labels, loc="upper left", bbox_to_anchor=(0.10, 0.08),
+              frameon=False, markerscale=6, fontsize=8, title="species", title_fontsize=9)
+figure.legend(type_handles, type_labels, loc="upper left", bbox_to_anchor=(0.25, 0.08), frameon=False,
+              markerscale=6, fontsize=8, ncol=4, columnspacing=0.8, handletextpad=0.2, title="cell type", title_fontsize=9)
+figure.savefig(FIGURE_FOLDER / "latent_umaps.png", dpi=600, bbox_inches="tight")

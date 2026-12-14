@@ -1,0 +1,16 @@
+model,cell_type,correct,total,healing_arms,scarring_arms,accuracy
+Discover,all cells,2,4,2,2,0.5
+Discover,endothelial,2,4,2,2,0.5
+Discover,fibroblast,2,4,2,2,0.5
+Discover,macrophage,0,2,2,0,0.0
+Discover,mural,1,2,2,0,0.5
+PCA,all cells,3,4,2,2,0.75
+PCA,endothelial,2,4,2,2,0.5
+PCA,fibroblast,3,4,2,2,0.75
+PCA,macrophage,0,2,2,0,0.0
+PCA,mural,2,2,2,0,1.0
+scGen,all cells,2,4,2,2,0.5
+scGen,endothelial,2,4,2,2,0.5
+scGen,fibroblast,2,4,2,2,0.5
+scGen,macrophage,0,2,2,0,0.0
+scGen,mural,1,2,2,0,0.5

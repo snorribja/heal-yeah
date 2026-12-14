@@ -1,0 +1,78 @@
+cell_type,zebrafish_gene,direction,n_studies,tissues,average_change,match_type
+all cells,krt18a.1,up,2,"fin, skin",2.1470805864316747,no_match
+all cells,txn,up,2,"fin, heart",1.2674114046088716,no_match
+all cells,fabp11a,up,2,"fin, skin",0.7428492115509723,no_match
+all cells,mt-atp6,up,2,"fin, skin",0.7313666328557826,no_match
+all cells,hbba1,up,2,"heart, skin",0.7098636667029294,no_match
+all cells,ctsla,up,2,"fin, skin",0.6445325068355157,no_match
+all cells,grn1,up,2,"heart, skin",0.5531776442063665,no_match
+all cells,icn2,down,2,"fin, skin",-0.7843196055956172,no_match
+all cells,icn,down,2,"fin, heart",-0.8272092565870477,no_match
+all cells,zgc:153911,down,2,"fin, skin",-0.8805429152824312,no_match
+all cells,zgc:193505,down,2,"fin, skin",-0.8854316880620232,no_match
+all cells,rbp4,down,2,"fin, heart",-1.1752348974533287,no_match
+all cells,si:dkey-193p11.2,down,2,"fin, skin",-1.2642051863641628,no_match
+all cells,krt91,down,2,"fin, skin",-1.5215808316863582,no_match
+basal_keratinocyte,krt18a.1,up,2,"fin, skin",2.488510776921441,no_match
+basal_keratinocyte,krt94,up,2,"fin, skin",1.642758385923468,no_match
+basal_keratinocyte,txn,up,2,"fin, skin",1.4943040255255875,no_match
+basal_keratinocyte,fn1b,up,2,"fin, skin",1.1808426297316057,no_match
+basal_keratinocyte,mt-atp6,up,2,"fin, skin",0.7599324375953577,no_match
+basal_keratinocyte,krt17,up,2,"fin, skin",0.667767295118564,no_match
+basal_keratinocyte,si:ch211-105c13.3,up,2,"fin, skin",0.6085421405239781,no_match
+basal_keratinocyte,si:dkey-248g15.3,up,2,"fin, skin",0.5089031189528097,no_match
+basal_keratinocyte,zgc:153911,down,2,"fin, skin",-0.8605062881247358,no_match
+endothelial,hbba1,up,2,"heart, skin",0.5483437573122643,no_match
+fibroblast,txn,up,3,"fin, heart, skin",1.1072061101896364,no_match
+fibroblast,fn1a,up,3,"fin, heart, skin",0.8655591398911806,no_match
+fibroblast,tnfaip6,up,3,"fin, heart, skin",0.8614150761609508,no_match
+fibroblast,si:busm1-57f23.1,up,3,"fin, heart, skin",0.7751331028649971,no_match
+fibroblast,rbp4,down,3,"fin, heart, skin",-1.6826441116308526,no_match
+fibroblast,ssr3,up,2,"fin, skin",1.1149659405798273,no_match
+fibroblast,atp5mc1,up,2,"fin, skin",1.0387260450603049,no_match
+fibroblast,lrrc17,up,2,"fin, skin",0.9909701403584474,no_match
+fibroblast,COX5B,up,2,"fin, heart",0.9905225789742774,no_match
+fibroblast,si:ch211-198c19.3,up,2,"heart, skin",0.9886483414047571,no_match
+fibroblast,tnc,up,2,"fin, skin",0.9722341634785254,no_match
+fibroblast,dad1,up,2,"fin, skin",0.9314224883927333,no_match
+fibroblast,sec61b,up,2,"fin, skin",0.9072971189850145,no_match
+fibroblast,ssr2,up,2,"fin, skin",0.8141995320475219,no_match
+fibroblast,ndufa4l,up,2,"fin, skin",0.812793352047549,no_match
+fibroblast,pdia3,up,2,"fin, skin",0.809116414865946,no_match
+fibroblast,fkbp9,up,2,"fin, skin",0.7997593393595117,no_match
+fibroblast,hspa8,up,2,"fin, heart",0.7991013367010802,no_match
+fibroblast,anxa2a,up,2,"heart, skin",0.7526295198625411,no_match
+fibroblast,gstm.3,up,2,"fin, heart",0.7332884709720029,no_match
+fibroblast,ecrg4a,up,2,"fin, skin",0.6713003976154819,no_match
+fibroblast,si:ch211-286o17.1,down,2,"fin, skin",-0.6633082209915305,no_match
+fibroblast,mhc1zba,down,2,"fin, skin",-0.706310628123588,no_match
+fibroblast,b2ml,down,2,"fin, skin",-0.7200553180106611,no_match
+fibroblast,si:dkey-188i13.6,down,2,"fin, skin",-0.7418079681055614,no_match
+fibroblast,si:dkey-193p11.2,down,2,"fin, skin",-0.7874613173592473,no_match
+fibroblast,ifitm1,down,2,"fin, skin",-0.7940483164694682,no_match
+fibroblast,s100w,down,2,"fin, skin",-0.7990210131770614,no_match
+fibroblast,C18H15orf48,down,2,"fin, skin",-0.8859971561064739,no_match
+fibroblast,zgc:152791,down,2,"fin, skin",-1.04738923054414,no_match
+fibroblast,icn,down,2,"fin, skin",-1.1257513615717745,no_match
+fibroblast,si:ch73-335l21.4,down,2,"fin, skin",-1.5494714064091566,no_match
+fibroblast,ccn1,down,2,"fin, skin",-1.5820511224316651,no_match
+fibroblast,mfap5,down,2,"fin, skin",-1.618700528179098,no_match
+fibroblast,aqp3a,down,2,"fin, skin",-1.6740442328335559,no_match
+fibroblast,krt91,down,2,"fin, skin",-1.915174394886217,no_match
+fibroblast,si:ch211-106h4.12,down,2,"fin, skin",-2.163717441001165,no_match
+macrophage,fabp11a,up,3,"fin, heart, skin",1.2189878165338215,no_match
+macrophage,grn1,up,3,"fin, heart, skin",1.2093859898471255,no_match
+macrophage,anxa2a,up,3,"fin, heart, skin",0.7592309021412881,no_match
+macrophage,cd9b,up,2,"fin, skin",0.9661172640676944,no_match
+macrophage,npc2,up,2,"fin, heart",0.8226620281666781,no_match
+macrophage,lgals3bpb,up,2,"fin, heart",0.7222892626204258,no_match
+macrophage,si:ch211-198c19.3,up,2,"heart, skin",0.6935992780497836,no_match
+macrophage,hbba1,up,2,"heart, skin",0.6419548634642074,no_match
+macrophage,mhc1zba,down,2,"fin, skin",-0.5304822693752045,no_match
+macrophage,tagapa,down,2,"fin, skin",-0.5812382039279342,no_match
+macrophage,si:busm1-194e12.11,down,2,"fin, skin",-0.7426648245221031,no_match
+macrophage,si:ch211-79k12.1,down,2,"fin, skin",-0.7571660489098657,no_match
+macrophage,ms4a17a.10,down,2,"fin, skin",-0.8052709547848995,no_match
+macrophage,mhc2b,down,2,"fin, skin",-0.9039051111463647,no_match
+macrophage,mhc2dab,down,2,"fin, skin",-1.2381044477078844,no_match
+macrophage,mhc2a,down,2,"fin, skin",-1.2484334919666304,no_match

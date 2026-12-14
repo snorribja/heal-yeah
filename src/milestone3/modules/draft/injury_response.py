@@ -126,18 +126,20 @@ def zebrafish_vs_mouse_direction(activations):
 
 
 def plot_direction(directions, file_path):
-    figure, axis = plt.subplots(figsize=(1.1 * len(directions) + 3, 4))
+    # narrow and tall (for the poster): legend under the plot, long title on two lines
+    figure, axis = plt.subplots(figsize=(0.7 * len(directions) + 1.5, 5))
     x = np.arange(len(directions))
     axis.bar(x - 0.2, directions["cosine_with_mouse_regenerating"], width=0.4, color="#2f6fbf", label="mouse regenerating")
     axis.bar(x + 0.2, directions["cosine_with_mouse_scarring"], width=0.4, color="#c8632b", label="mouse scarring")
     axis.axhline(0, color="black", linewidth=0.6)
-    axis.set_xticks(x, directions["cell_type"], rotation=30, ha="right", fontsize=8)
+    cell_type_labels = [cell_type.replace("_", " ") for cell_type in directions["cell_type"]]
+    axis.set_xticks(x, cell_type_labels, rotation=45, ha="right", rotation_mode="anchor", fontsize=9)
     axis.set_ylabel("cosine similarity of injury shifts in z")
-    axis.set_title("Discover z: zebrafish injury shift vs mouse regenerating and scarring shifts",
+    axis.set_title("Discover z: zebrafish injury shift vs\nmouse regenerating and scarring shifts",
                    loc="left", fontweight="bold", fontsize=9)
-    axis.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, fontsize=8, title="zebrafish shift vs",
-                title_fontsize=8)
     figure.tight_layout()
+    figure.legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False, fontsize=9,
+                  title="zebrafish shift vs", title_fontsize=9)
     scGen.save_figure(figure, file_path)
     return figure
 

@@ -1,0 +1,16 @@
+tissue,cell_type,comparison,cosine,ci_low,ci_high,low_count,zebrafish injured,zebrafish uninjured,mouse regenerating injured,mouse regenerating uninjured,mouse scarring injured,mouse scarring uninjured,mouse_arms_share_uninjured_controls
+skin,endothelial,zebrafish vs mouse regenerating,-0.4918595850467682,-0.6370308011770248,-0.25534954443573954,False,1483,61,92,92,339,92,True
+skin,endothelial,zebrafish vs mouse scarring,-0.5119985342025757,-0.6562680646777153,-0.315915806591511,False,1483,61,92,92,339,92,True
+skin,endothelial,mouse regenerating vs mouse scarring,0.9282653331756592,0.8078766226768493,0.9507025957107543,False,1483,61,92,92,339,92,True
+skin,fibroblast,zebrafish vs mouse regenerating,0.3789593279361725,0.34244273528456687,0.4107874326407909,False,4201,487,1625,2254,7285,2254,True
+skin,fibroblast,zebrafish vs mouse scarring,0.31806010007858276,0.2885675624012947,0.3456731922924518,False,4201,487,1625,2254,7285,2254,True
+skin,fibroblast,mouse regenerating vs mouse scarring,0.9877212047576904,0.979841123521328,0.9926963821053505,False,4201,487,1625,2254,7285,2254,True
+skin,macrophage,zebrafish vs mouse regenerating,-0.28477200865745544,-0.36769821420311927,-0.20069405958056466,False,3302,274,546,190,843,190,True
+skin,macrophage,zebrafish vs mouse scarring,-0.12464985996484756,-0.19980768039822577,-0.03581554060801864,False,3302,274,546,190,843,190,True
+skin,macrophage,mouse regenerating vs mouse scarring,0.9593948721885681,0.9110986098647118,0.972665612399578,False,3302,274,546,190,843,190,True
+skin,mural,zebrafish vs mouse regenerating,0.07567625492811203,-0.07233859840780496,0.2405874527990816,False,660,130,342,93,770,93,True
+skin,mural,zebrafish vs mouse scarring,0.18202045559883118,0.04528001798316837,0.30089070275425905,False,660,130,342,93,770,93,True
+skin,mural,mouse regenerating vs mouse scarring,0.8844335079193115,0.7218044444918632,0.9307803303003311,False,660,130,342,93,770,93,True
+skin,suprabasal_keratinocyte,zebrafish vs mouse regenerating,0.35066935420036316,0.03889303216710687,0.5316766351461408,False,326,262,105,133,403,133,True
+skin,suprabasal_keratinocyte,zebrafish vs mouse scarring,0.30806946754455566,0.05458066379651427,0.4876470446586607,False,326,262,105,133,403,133,True
+skin,suprabasal_keratinocyte,mouse regenerating vs mouse scarring,0.8216456770896912,0.5412838935852051,0.8980902448296546,False,326,262,105,133,403,133,True

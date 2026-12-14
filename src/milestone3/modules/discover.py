@@ -4,6 +4,12 @@ Our own PyTorch version of the model in Slavutsky, Beker, Blei and Dumitrascu (I
 github.com/Computational-Morphogenomics-Group/DISCoVeR (class NBDLVAE). Here the condition is the species
 (zebrafish or mouse), so z should hold what the two species share and w what is species-specific.
 
+Other conditions can be chosen. The condition columns are what w holds and what the adversary removes from z; with
+several columns (e.g. species and tissue) each gets its own one-hot input and its own adversary output, so the
+effects stay separate (mouse and zebrafish heart share one "heart" input). Covariate columns are given to every
+encoder and decoder (scVI-style batch correction), so z does not need to hold them, but they are not in w either:
+    model = discover.Discover(condition_columns=["tissue_group"], covariate_columns=["species"])
+
     model = discover.Discover()
     model.fit(adata)                    # adata: matched genes, raw counts in layers["counts"], obs["species"]
     z = model.embed(adata)              # shared part, cells x LATENT_DIMENSIONS
@@ -29,7 +35,8 @@ from torch.nn import functional
 from scipy import sparse
 
 # ---------------- settings ----------------
-CONDITION_COLUMN = "species"
+CONDITION_COLUMNS = ["species"]
+COVARIATE_COLUMNS = []
 LATENT_DIMENSIONS = 10          # size of z and of w (the same, so the prior of w can be a mean of z)
 HIDDEN_UNITS = 256
 HIDDEN_LAYERS = 2
@@ -81,31 +88,60 @@ class Decoder(nn.Module):
         return functional.softmax(self.output(self.body(latent)), dim=-1)
 
 
+def one_hot(codes, sizes):
+    """codes: cells x columns of level numbers -> the one-hot vectors of all columns side by side."""
+    parts = [functional.one_hot(codes[:, column], size).float() for column, size in enumerate(sizes)]
+    return torch.cat(parts, dim=1) if parts else torch.zeros(len(codes), 0, device=codes.device)
+
+
 class Network(nn.Module):
-    def __init__(self, number_of_genes, number_of_conditions):
+    """condition_sizes: number of levels of each condition column (an int for one column, as in the species model);
+    covariate_sizes: number of levels of each covariate column."""
+    def __init__(self, number_of_genes, condition_sizes, covariate_sizes=()):
         super().__init__()
-        self.number_of_conditions = number_of_conditions
-        self.shared_encoder = Encoder(number_of_genes)                                # q(z | x)
-        self.specific_encoder = Encoder(number_of_genes + number_of_conditions)       # q(w | x, y)
-        self.full_decoder = Decoder(2 * LATENT_DIMENSIONS, number_of_genes)           # p(x | z, w)
-        self.shared_decoder = Decoder(LATENT_DIMENSIONS, number_of_genes)             # p(x | z)
+        self.condition_sizes = [condition_sizes] if isinstance(condition_sizes, int) else list(condition_sizes)
+        self.covariate_sizes = list(covariate_sizes)
+        extra = sum(self.covariate_sizes)
+        self.shared_encoder = Encoder(number_of_genes + extra)                                         # q(z | x, c)
+        self.specific_encoder = Encoder(number_of_genes + sum(self.condition_sizes) + extra)           # q(w | x, y, c)
+        self.full_decoder = Decoder(2 * LATENT_DIMENSIONS + extra, number_of_genes)                    # p(x | z, w, c)
+        self.shared_decoder = Decoder(LATENT_DIMENSIONS + extra, number_of_genes)                      # p(x | z, c)
         self.log_inverse_dispersion = nn.Parameter(torch.full((number_of_genes,), float(np.log(10.0))))
 
-    def encode(self, log_values, condition):
-        shared_mean, shared_log_variance = self.shared_encoder(log_values)
-        one_hot = functional.one_hot(condition, self.number_of_conditions).float()
-        specific_mean, specific_log_variance = self.specific_encoder(torch.cat([log_values, one_hot], dim=1))
+    def covariates(self, covariate):
+        return one_hot(covariate, self.covariate_sizes)
+
+    def encode_shared(self, log_values, covariate):
+        return self.shared_encoder(torch.cat([log_values, self.covariates(covariate)], dim=1))
+
+    def encode(self, log_values, condition, covariate):
+        shared_mean, shared_log_variance = self.encode_shared(log_values, covariate)
+        specific_input = torch.cat([log_values, one_hot(condition, self.condition_sizes), self.covariates(covariate)], dim=1)
+        specific_mean, specific_log_variance = self.specific_encoder(specific_input)
         return shared_mean, shared_log_variance, specific_mean, specific_log_variance
+
+    def decode_shared(self, shared, covariate):
+        return self.shared_decoder(torch.cat([shared, self.covariates(covariate)], dim=1))
+
+    def decode_full(self, shared, specific, covariate):
+        return self.full_decoder(torch.cat([shared, specific, self.covariates(covariate)], dim=1))
 
 
 class Adversary(nn.Module):
-    def __init__(self, number_of_genes, number_of_conditions):
+    """Guesses every condition column at once: one block of outputs per column."""
+    def __init__(self, number_of_genes, condition_sizes):
         super().__init__()
+        self.condition_sizes = [condition_sizes] if isinstance(condition_sizes, int) else list(condition_sizes)
         self.network = nn.Sequential(nn.Linear(number_of_genes, ADVERSARY_HIDDEN_UNITS), nn.ReLU(),
-                                     nn.Linear(ADVERSARY_HIDDEN_UNITS, number_of_conditions))
+                                     nn.Linear(ADVERSARY_HIDDEN_UNITS, sum(self.condition_sizes)))
 
     def forward(self, values):
-        return self.network(values)
+        """A list with the guesses (logits) for each condition column."""
+        return list(torch.split(self.network(values), self.condition_sizes, dim=1))
+
+    def loss(self, values, condition):
+        return sum(functional.cross_entropy(logits, condition[:, column])
+                   for column, logits in enumerate(self(values)))
 
 
 # ---------------- loss ----------------
@@ -145,29 +181,36 @@ def adversary_input(proportions):
     return torch.log1p(proportions * 1e4)
 
 
-def losses(network, adversary, counts, condition, sample=True):
+def losses(network, adversary, counts, condition, covariate, group, number_of_groups, sample=True):
+    """condition, covariate: cells x columns of level numbers; group: one number per combination of the condition
+    levels (the prior of w is centred on the mean z of the cell's group)."""
     log_values, totals = log_normalise(counts)
-    shared_mean, shared_log_variance, specific_mean, specific_log_variance = network.encode(log_values, condition)
+    shared_mean, shared_log_variance, specific_mean, specific_log_variance = network.encode(log_values, condition,
+                                                                                            covariate)
     shared = shared_mean + torch.randn_like(shared_mean) * (0.5 * shared_log_variance).exp() if sample else shared_mean
     specific = (specific_mean + torch.randn_like(specific_mean) * (0.5 * specific_log_variance).exp()
                 if sample else specific_mean)
     inverse_dispersion = network.log_inverse_dispersion.exp()
 
-    full_proportions = network.full_decoder(torch.cat([shared, specific], dim=1))
-    shared_proportions = network.shared_decoder(shared)
+    full_proportions = network.decode_full(shared, specific, covariate)
+    shared_proportions = network.decode_shared(shared, covariate)
     full_loss = negative_binomial_loss(counts, totals * full_proportions, inverse_dispersion)
     shared_loss = negative_binomial_loss(counts, totals * shared_proportions, inverse_dispersion)
     kl_shared = kl_divergence(shared_mean, shared_log_variance)
     kl_specific = kl_divergence(specific_mean, specific_log_variance,
-                                condition_means(shared, condition, network.number_of_conditions))
+                                condition_means(shared, group, number_of_groups))
 
-    guesses = functional.softmax(adversary(adversary_input(shared_proportions)), dim=1)
-    entropy = -(guesses * torch.log(guesses + 1e-8)).sum(dim=1)
+    # entropy of the adversary's guess, summed over the condition columns
+    entropy, accuracy = 0.0, 0.0
+    for column, logits in enumerate(adversary(adversary_input(shared_proportions))):
+        guesses = functional.softmax(logits, dim=1)
+        entropy = entropy - (guesses * torch.log(guesses + 1e-8)).sum(dim=1)
+        accuracy = accuracy + (guesses.argmax(dim=1) == condition[:, column]).float().mean() / condition.shape[1]
     elbo_part = (RECONSTRUCTION_WEIGHT * full_loss + SHARED_RECONSTRUCTION_WEIGHT * shared_loss
                  + KL_SHARED_WEIGHT * kl_shared + KL_SPECIFIC_WEIGHT * kl_specific)
     return dict(loss=(elbo_part - ADVERSARY_WEIGHT * entropy).mean(), elbo_part=elbo_part.mean(),
                 full_loss=full_loss.mean(), shared_loss=shared_loss.mean(), entropy=entropy.mean(),
-                adversary_accuracy=(guesses.argmax(dim=1) == condition).float().mean())
+                adversary_accuracy=accuracy)
 
 
 def batch_tensor(matrix, rows):
@@ -179,25 +222,52 @@ class Discover:
     name = "discover"
     can_decode = True
 
+    def __init__(self, condition_columns=None, covariate_columns=None):
+        self.condition_columns = list(condition_columns or CONDITION_COLUMNS)
+        self.covariate_columns = list(covariate_columns if covariate_columns is not None else COVARIATE_COLUMNS)
+        self.levels = {}         # column -> sorted level names (set by fit)
+
+    def codes(self, obs, columns):
+        """cells x columns of level numbers."""
+        values = [obs[column].astype(str).map({name: number for number, name in enumerate(self.levels[column])})
+                  for column in columns]
+        if any(value.isna().any() for value in values):
+            raise ValueError(f"unknown level in {columns}; the model knows {[self.levels[c] for c in columns]}")
+        return np.stack([value.to_numpy(dtype=int) for value in values], axis=1) if columns else np.zeros((len(obs), 0), int)
+
+    def labels(self, obs):
+        """Tensors of the condition and covariate numbers of every cell."""
+        return (torch.tensor(self.codes(obs, self.condition_columns), device=DEVICE),
+                torch.tensor(self.codes(obs, self.covariate_columns), device=DEVICE))
+
     def fit(self, adata, seed=0):
         """Algorithm 1 of the paper: for every minibatch, one adversary step, then one encoder/decoder step."""
         torch.manual_seed(seed)
         random = np.random.default_rng(seed)
         self.genes = list(adata.var_names)
-        self.conditions = sorted(adata.obs[CONDITION_COLUMN].astype(str).unique())
+        for column in self.condition_columns + self.covariate_columns:
+            self.levels[column] = sorted(adata.obs[column].astype(str).unique())
+        self.conditions = self.levels[self.condition_columns[0]]
         matrix = sparse.csr_matrix(adata.layers["counts"], dtype=np.float32)
-        condition = self.condition_numbers(adata)
-        condition_tensor = torch.tensor(condition, device=DEVICE)
+        condition_tensor, covariate_tensor = self.labels(adata.obs)
+        # group = combination of the condition levels (e.g. mouse heart): balanced sampling and the prior of w
+        group = pd.factorize(pd.Series([tuple(row) for row in self.codes(adata.obs, self.condition_columns)]))[0]
+        self.number_of_groups = int(group.max()) + 1
+        group_tensor = torch.tensor(group, device=DEVICE)
+        print(f"  conditions {self.condition_columns} ({self.number_of_groups} combinations), "
+              f"covariates {self.covariate_columns}")
 
         order = random.permutation(adata.n_obs)
         number_validation = max(int(0.1 * adata.n_obs), 2)
         validation_rows, training_rows = order[:number_validation], order[number_validation:]
-        # species-balanced sampling: each cell is drawn with weight 1 / (cells of its species)
-        weights = 1.0 / np.bincount(condition[training_rows])[condition[training_rows]]
+        # condition-balanced sampling: each cell is drawn with weight 1 / (cells of its condition combination)
+        weights = 1.0 / np.bincount(group[training_rows])[group[training_rows]]
         weights = weights / weights.sum()
 
-        self.network = Network(len(self.genes), len(self.conditions)).to(DEVICE)
-        self.adversary = Adversary(len(self.genes), len(self.conditions)).to(DEVICE)
+        condition_sizes = [len(self.levels[column]) for column in self.condition_columns]
+        covariate_sizes = [len(self.levels[column]) for column in self.covariate_columns]
+        self.network = Network(len(self.genes), condition_sizes, covariate_sizes).to(DEVICE)
+        self.adversary = Adversary(len(self.genes), condition_sizes).to(DEVICE)
         optimizer = torch.optim.AdamW(self.network.parameters(), lr=LEARNING_RATE)
         adversary_optimizer = torch.optim.AdamW(self.adversary.parameters(), lr=ADVERSARY_LEARNING_RATE)
 
@@ -213,15 +283,16 @@ class Discover:
                 if len(rows) < 8:
                     continue
                 counts, batch_condition = batch_tensor(matrix, rows), condition_tensor[rows]
+                batch_covariate, batch_group = covariate_tensor[rows], group_tensor[rows]
 
-                # (1) adversary step: learn to tell the species apart from the z-only reconstruction
+                # (1) adversary step: learn to tell the conditions apart from the z-only reconstruction
                 with torch.no_grad():
                     log_values, _ = log_normalise(counts)
-                    mean, log_variance = self.network.shared_encoder(log_values)
+                    mean, log_variance = self.network.encode_shared(log_values, batch_covariate)
                     shared = mean + torch.randn_like(mean) * (0.5 * log_variance).exp()
-                    adversary_values = adversary_input(self.network.shared_decoder(shared))
+                    adversary_values = adversary_input(self.network.decode_shared(shared, batch_covariate))
                 for _ in range(ADVERSARY_STEPS):
-                    adversary_loss = functional.cross_entropy(self.adversary(adversary_values), batch_condition)
+                    adversary_loss = self.adversary.loss(adversary_values, batch_condition)
                     adversary_optimizer.zero_grad()
                     adversary_loss.backward()
                     adversary_optimizer.step()
@@ -229,7 +300,8 @@ class Discover:
                 # (2) encoder/decoder step: reconstruct well and make the adversary unsure
                 for parameter in self.adversary.parameters():
                     parameter.requires_grad_(False)
-                result = losses(self.network, self.adversary, counts, batch_condition)
+                result = losses(self.network, self.adversary, counts, batch_condition, batch_covariate, batch_group,
+                                self.number_of_groups)
                 optimizer.zero_grad()
                 result["loss"].backward()
                 optimizer.step()
@@ -238,7 +310,8 @@ class Discover:
                 log.append([result["full_loss"].item(), result["shared_loss"].item(),
                             result["adversary_accuracy"].item()])
 
-            validation_loss, validation_accuracy = self.validation(matrix, condition_tensor, validation_rows)
+            validation_loss, validation_accuracy = self.validation(matrix, condition_tensor, covariate_tensor,
+                                                                   group_tensor, validation_rows)
             full_loss, shared_loss, adversary_accuracy = np.mean(log, axis=0)
             history.append(dict(epoch=epoch, validation_loss=validation_loss, full_loss=full_loss,
                                 shared_loss=shared_loss, adversary_accuracy=adversary_accuracy,
@@ -261,18 +334,15 @@ class Discover:
         self.history = pd.DataFrame(history)
         return self
 
-    def condition_numbers(self, adata):
-        return adata.obs[CONDITION_COLUMN].astype(str).map({name: number for number, name in
-                                                            enumerate(self.conditions)}).to_numpy()
-
     @torch.no_grad()
-    def validation(self, matrix, condition_tensor, rows):
+    def validation(self, matrix, condition_tensor, covariate_tensor, group_tensor, rows):
         self.network.eval()
         self.adversary.eval()
         total_loss, total_accuracy = 0.0, 0.0
         for start in range(0, len(rows), 2048):
             chunk = rows[start:start + 2048]
-            result = losses(self.network, self.adversary, batch_tensor(matrix, chunk), condition_tensor[chunk])
+            result = losses(self.network, self.adversary, batch_tensor(matrix, chunk), condition_tensor[chunk],
+                            covariate_tensor[chunk], group_tensor[chunk], self.number_of_groups)
             total_loss += result["elbo_part"].item() * len(chunk)
             total_accuracy += result["adversary_accuracy"].item() * len(chunk)
         return total_loss / len(rows), total_accuracy / len(rows)
@@ -281,12 +351,12 @@ class Discover:
     def encode_all(self, adata):
         self.network.eval()
         matrix = sparse.csr_matrix(adata[:, self.genes].layers["counts"], dtype=np.float32)
-        condition = torch.tensor(self.condition_numbers(adata), device=DEVICE)
+        condition, covariate = self.labels(adata.obs)
         shared, specific = [], []
         for start in range(0, matrix.shape[0], 4096):
             rows = np.arange(start, min(start + 4096, matrix.shape[0]))
             log_values, _ = log_normalise(batch_tensor(matrix, rows))
-            shared_mean, _, specific_mean, _ = self.network.encode(log_values, condition[rows])
+            shared_mean, _, specific_mean, _ = self.network.encode(log_values, condition[rows], covariate[rows])
             shared.append(shared_mean.cpu())
             specific.append(specific_mean.cpu())
         return torch.cat(shared).numpy(), torch.cat(specific).numpy()
@@ -296,14 +366,43 @@ class Discover:
         return self.encode_all(adata)[0]
 
     def embed_specific(self, adata):
-        """Species-specific part w of every cell."""
+        """Condition-specific part w of every cell."""
         return self.encode_all(adata)[1]
 
     @torch.no_grad()
-    def decode(self, shared, specific=None):
-        """Gene proportions from z alone, or from z and w together."""
+    def decode(self, shared, specific=None, obs=None):
+        """Gene proportions from z alone, or from z and w together. A model with covariates needs obs (the cells'
+        covariate columns, one row per row of shared)."""
         shared = torch.tensor(shared, dtype=torch.float32, device=DEVICE)
+        if self.covariate_columns:
+            covariate = torch.tensor(self.codes(obs, self.covariate_columns), device=DEVICE)
+        else:
+            covariate = torch.zeros(len(shared), 0, dtype=torch.long, device=DEVICE)
         if specific is None:
-            return self.network.shared_decoder(shared).cpu().numpy()
+            return self.network.decode_shared(shared, covariate).cpu().numpy()
         specific = torch.tensor(specific, dtype=torch.float32, device=DEVICE)
-        return self.network.full_decoder(torch.cat([shared, specific], dim=1)).cpu().numpy()
+        return self.network.decode_full(shared, specific, covariate).cpu().numpy()
+
+    # ---------------- saving ----------------
+    def save(self, path):
+        torch.save(dict(genes=self.genes, condition_columns=self.condition_columns,
+                        covariate_columns=self.covariate_columns, levels=self.levels,
+                        number_of_groups=self.number_of_groups, history=self.history,
+                        weights=self.network.state_dict(), adversary_weights=self.adversary.state_dict()), path)
+
+    @classmethod
+    def load(cls, path):
+        saved = torch.load(path, weights_only=False)
+        model = cls(saved["condition_columns"], saved["covariate_columns"])
+        model.genes, model.levels, model.history = saved["genes"], saved["levels"], saved["history"]
+        model.number_of_groups = saved["number_of_groups"]
+        model.conditions = model.levels[model.condition_columns[0]]
+        condition_sizes = [len(model.levels[column]) for column in model.condition_columns]
+        covariate_sizes = [len(model.levels[column]) for column in model.covariate_columns]
+        model.network = Network(len(model.genes), condition_sizes, covariate_sizes).to(DEVICE)
+        model.network.load_state_dict(saved["weights"])
+        model.adversary = Adversary(len(model.genes), condition_sizes).to(DEVICE)
+        model.adversary.load_state_dict(saved["adversary_weights"])
+        model.network.eval()
+        model.adversary.eval()
+        return model

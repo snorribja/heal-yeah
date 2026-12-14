@@ -1,0 +1,73 @@
+model,arm,group,cell_type,expected,activation,uninjured_cells,injured_cells,cosine_mouse_regenerating,public_mouse_regenerating_groups,cosine_mouse_scarring,public_mouse_scarring_groups,cosine_zebrafish_regenerating,regenerating_minus_scarring,closer_to,matches_prediction,public_zebrafish_regenerating_groups
+scGen,B6 adult 3 dpi,B6 adult,endothelial,scarring,1.1225873596916822,66,33,0.33085143518535065,4,0.3878310020677261,5,,-0.05697956688237543,scarring,yes,
+scGen,B6 adult 3 dpi,B6 adult,fibroblast,scarring,1.3025697599926298,16,272,0.5355572040302414,4,0.3893494158823406,5,,0.1462077881479008,regenerating,no,
+scGen,B6 adult 14 dpi,B6 adult,endothelial,scarring,0.777378674878601,66,106,0.5752383471031479,4,0.647445097321854,5,,-0.07220675021870604,scarring,yes,
+scGen,B6 adult 14 dpi,B6 adult,fibroblast,scarring,1.2393066960110017,16,3021,0.6013625059380827,4,0.5231326377383897,5,,0.07822986819969302,regenerating,no,
+scGen,B6 neonatal 3 dpi,B6 neonatal,blastema_progenitor,regenerating,0.33993653351965725,33,140,,0,,0,,,,,
+scGen,B6 neonatal 3 dpi,B6 neonatal,endothelial,regenerating,0.4412089505361887,302,185,0.3269213109727173,4,0.3649370956370186,5,,-0.03801578466430128,scarring,no,
+scGen,B6 neonatal 3 dpi,B6 neonatal,erythroid,regenerating,1.1338209751723376,24,420,,0,,0,,,,,
+scGen,B6 neonatal 3 dpi,B6 neonatal,fibroblast,regenerating,0.6360836678038353,2265,3064,0.5337481348940037,4,0.4171609741996019,5,,0.11658716069440184,regenerating,yes,
+scGen,B6 neonatal 3 dpi,B6 neonatal,macrophage,regenerating,0.7772709585924302,243,3402,0.3169594208843113,4,0.3711612154456005,4,,-0.05420179456128921,scarring,no,
+scGen,B6 neonatal 3 dpi,B6 neonatal,mural,regenerating,0.3573248769081804,88,317,0.2912790966599188,4,0.2185162243935278,5,,0.072762872266391,regenerating,yes,
+scGen,B6 neonatal 3 dpi,B6 neonatal,schwann_neural,regenerating,0.6983688010638505,863,111,,0,,0,,,,,
+scGen,B6 neonatal 3 dpi,B6 neonatal,t_nk_cell,regenerating,0.628087741032758,24,346,,0,,0,,,,,
+scGen,B6 neonatal 14 dpi,B6 neonatal,blastema_progenitor,regenerating,0.6854981618062639,33,113,,0,,0,,,,,
+scGen,B6 neonatal 14 dpi,B6 neonatal,endothelial,regenerating,0.4588446278891547,302,233,0.10926654711947423,4,0.11354069820972217,5,,-0.004274151090247938,scarring,no,
+scGen,B6 neonatal 14 dpi,B6 neonatal,erythroid,regenerating,0.8752410673443428,24,48,,0,,0,,,,,
+scGen,B6 neonatal 14 dpi,B6 neonatal,fibroblast,regenerating,0.6357221015653968,2265,5725,0.5424984098210676,4,0.5166364972754254,5,,0.025861912545642185,regenerating,yes,
+scGen,B6 neonatal 14 dpi,B6 neonatal,macrophage,regenerating,0.7676542939644756,243,1343,0.27878902839454955,4,0.3301845304634721,4,,-0.05139550206892257,scarring,no,
+scGen,B6 neonatal 14 dpi,B6 neonatal,mural,regenerating,0.4289828815138798,88,223,0.3442117897870162,4,0.3669009961008184,5,,-0.022689206313802168,scarring,no,
+scGen,B6 neonatal 14 dpi,B6 neonatal,schwann_neural,regenerating,0.9453026336038187,863,268,,0,,0,,,,,
+scGen,B6 neonatal 14 dpi,B6 neonatal,t_nk_cell,regenerating,0.7608947451529111,24,169,,0,,0,,,,,
+scGen,B6 adult 3 dpi,B6 adult,all cells,scarring,0.8582076714952808,104,5143,0.40061150834903825,4,0.5024064556725684,5,,-0.10179494732353012,scarring,yes,
+scGen,B6 adult 14 dpi,B6 adult,all cells,scarring,0.6504074807042995,104,4772,0.47988444598218694,4,0.4001421784437995,5,,0.07974226753838742,regenerating,no,
+scGen,B6 neonatal 3 dpi,B6 neonatal,all cells,regenerating,0.6199936185725032,3933,10485,0.42651192202608346,4,0.47116744788036047,5,,-0.04465552585427701,scarring,no,
+scGen,B6 neonatal 14 dpi,B6 neonatal,all cells,regenerating,0.5248300657477547,3933,8290,0.40244929232791665,4,0.2980133110186814,5,,0.10443598130923526,regenerating,yes,
+PCA,B6 adult 3 dpi,B6 adult,endothelial,scarring,1.248057327731091,66,33,0.09676057033997096,4,0.13447839151639027,5,,-0.03771782117641931,scarring,yes,
+PCA,B6 adult 3 dpi,B6 adult,fibroblast,scarring,1.2475044121499954,16,272,0.4097911121657437,4,0.3296163233948177,5,,0.08017478877092599,regenerating,no,
+PCA,B6 adult 14 dpi,B6 adult,endothelial,scarring,1.0550847067467233,66,106,0.5339324096005624,4,0.5348347199837137,5,,-0.0009023103831512502,scarring,yes,
+PCA,B6 adult 14 dpi,B6 adult,fibroblast,scarring,1.5397081128162502,16,3021,0.5908160259815917,4,0.6539310555608573,5,,-0.06311502957926562,scarring,yes,
+PCA,B6 neonatal 3 dpi,B6 neonatal,blastema_progenitor,regenerating,0.4634904533748425,33,140,,0,,0,,,,,
+PCA,B6 neonatal 3 dpi,B6 neonatal,endothelial,regenerating,0.4411779637197538,302,185,0.1346219614460068,4,0.16495244821312152,5,,-0.030330486767114723,scarring,no,
+PCA,B6 neonatal 3 dpi,B6 neonatal,erythroid,regenerating,1.7898853458622108,24,420,,0,,0,,,,,
+PCA,B6 neonatal 3 dpi,B6 neonatal,fibroblast,regenerating,0.6222332259384562,2265,3064,0.4226657513346491,4,0.32621548888316027,5,,0.09645026245148886,regenerating,yes,
+PCA,B6 neonatal 3 dpi,B6 neonatal,macrophage,regenerating,1.008818192122514,243,3402,0.43210730532489233,4,0.4923722056141256,4,,-0.06026490028923326,scarring,no,
+PCA,B6 neonatal 3 dpi,B6 neonatal,mural,regenerating,0.4536950708894223,88,317,0.2742360098730789,4,0.18650386609951794,5,,0.08773214377356095,regenerating,yes,
+PCA,B6 neonatal 3 dpi,B6 neonatal,schwann_neural,regenerating,0.6394469009655422,863,111,,0,,0,,,,,
+PCA,B6 neonatal 3 dpi,B6 neonatal,t_nk_cell,regenerating,0.7334139176146461,24,346,,0,,0,,,,,
+PCA,B6 neonatal 14 dpi,B6 neonatal,blastema_progenitor,regenerating,0.761309450023893,33,113,,0,,0,,,,,
+PCA,B6 neonatal 14 dpi,B6 neonatal,endothelial,regenerating,0.49602498491228014,302,233,-0.007378028176465007,4,-0.003316671568858967,5,,-0.00406135660760604,scarring,no,
+PCA,B6 neonatal 14 dpi,B6 neonatal,erythroid,regenerating,1.3825624411209987,24,48,,0,,0,,,,,
+PCA,B6 neonatal 14 dpi,B6 neonatal,fibroblast,regenerating,0.6753687871321743,2265,5725,0.5088100199539051,4,0.5003810146494141,5,,0.008429005304490977,regenerating,yes,
+PCA,B6 neonatal 14 dpi,B6 neonatal,macrophage,regenerating,0.7804835313879952,243,1343,0.22920694383297305,4,0.3555272227834946,4,,-0.12632027895052153,scarring,no,
+PCA,B6 neonatal 14 dpi,B6 neonatal,mural,regenerating,0.4220165672212083,88,223,0.39788669118279985,4,0.3834435773898836,5,,0.01444311379291624,regenerating,yes,
+PCA,B6 neonatal 14 dpi,B6 neonatal,schwann_neural,regenerating,0.9338742032836225,863,268,,0,,0,,,,,
+PCA,B6 neonatal 14 dpi,B6 neonatal,t_nk_cell,regenerating,0.9322272874706847,24,169,,0,,0,,,,,
+PCA,B6 adult 3 dpi,B6 adult,all cells,scarring,0.8504418625534448,104,5143,0.3217012861438665,4,0.44761971458318833,5,,-0.12591842843932183,scarring,yes,
+PCA,B6 adult 14 dpi,B6 adult,all cells,scarring,0.6550858085858419,104,4772,0.37154890442493343,4,0.40057363447049515,5,,-0.02902473004556172,scarring,yes,
+PCA,B6 neonatal 3 dpi,B6 neonatal,all cells,regenerating,0.5532450981252447,3933,10485,0.40152126677889044,4,0.43305644252941694,5,,-0.0315351757505265,scarring,no,
+PCA,B6 neonatal 14 dpi,B6 neonatal,all cells,regenerating,0.511752283178634,3933,8290,0.3838156001053771,4,0.35963712066568404,5,,0.024178479439693035,regenerating,yes,
+Discover,B6 adult 3 dpi,B6 adult,endothelial,scarring,2.431527789907793,66,33,0.3659340535888294,4,0.1781801442133943,5,0.4482823217339512,0.18775390937543512,regenerating,no,3.0
+Discover,B6 adult 3 dpi,B6 adult,fibroblast,scarring,2.5120975682849687,16,272,0.7775183413536584,4,0.6104193776136296,5,0.6506847928224839,0.16709896374002875,regenerating,no,7.0
+Discover,B6 adult 14 dpi,B6 adult,endothelial,scarring,1.2335091625242585,66,106,0.6128389955210521,4,0.6164586789270732,5,-0.16131237364240128,-0.0036196834060210348,scarring,yes,3.0
+Discover,B6 adult 14 dpi,B6 adult,fibroblast,scarring,2.4438433005810922,16,3021,0.8189745756781888,4,0.9147220599592917,5,0.49728756502983085,-0.09574748428110291,scarring,yes,7.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,blastema_progenitor,regenerating,0.31154220007419187,33,140,,0,,0,,,,,0.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,endothelial,regenerating,0.6098368237598809,302,185,0.4948199475650708,4,0.3819075066571124,5,0.1596593261387829,0.11291244090795838,regenerating,yes,3.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,erythroid,regenerating,2.692808446992489,24,420,,0,,0,0.25960632359422314,,,,2.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,fibroblast,regenerating,0.8501398460389014,2265,3064,0.6084899807351425,4,0.4610716731060117,5,0.7385284695959826,0.14741830762913077,regenerating,yes,7.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,macrophage,regenerating,1.1665677147604512,243,3402,0.6154456764101047,4,0.7456903765646068,4,-0.008882463015961323,-0.13024470015450207,scarring,no,5.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,mural,regenerating,0.5570036001913086,88,317,0.5759718647120965,4,0.5410387723399112,5,,0.03493309237218534,regenerating,yes,0.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,schwann_neural,regenerating,0.8856093163939448,863,111,,0,,0,,,,,0.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,t_nk_cell,regenerating,0.6865052392025421,24,346,,0,,0,0.05624368854717378,,,,2.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,blastema_progenitor,regenerating,0.8037456043384632,33,113,,0,,0,,,,,0.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,endothelial,regenerating,0.4962861218573541,302,233,0.1805133000888516,4,0.2535713013812142,5,-0.628262737303535,-0.07305800129236259,scarring,no,3.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,erythroid,regenerating,1.6245954469119461,24,48,,0,,0,0.37595481898132255,,,,2.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,fibroblast,regenerating,1.0398900800073936,2265,5725,0.8132770219604875,4,0.8540225032020398,5,0.6003056122458438,-0.040745481241552306,scarring,no,7.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,macrophage,regenerating,1.0464822645532095,243,1343,0.47973996322997214,4,0.737855390734622,4,0.14366715266974586,-0.2581154275046499,scarring,no,5.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,mural,regenerating,0.5053880917319433,88,223,0.6743455879791563,4,0.8426747068206653,5,,-0.16832911884150892,scarring,no,0.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,schwann_neural,regenerating,1.1206120193056195,863,268,,0,,0,,,,,0.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,t_nk_cell,regenerating,1.0784100917686068,24,169,,0,,0,0.21735635762658417,,,,2.0
+Discover,B6 adult 3 dpi,B6 adult,all cells,scarring,1.7600023723005447,104,5143,0.73947775521596,4,0.761161679235495,5,0.2422541784765692,-0.021683924019535006,scarring,yes,7.0
+Discover,B6 adult 14 dpi,B6 adult,all cells,scarring,1.4739436464935542,104,4772,0.6723685619022033,4,0.7525527486045623,5,0.2926921169596513,-0.08018418670235905,scarring,yes,7.0
+Discover,B6 neonatal 3 dpi,B6 neonatal,all cells,regenerating,0.968123658387464,3933,10485,0.751169051872914,4,0.7626827953730891,5,0.24781756096746912,-0.011513743500175089,scarring,no,7.0
+Discover,B6 neonatal 14 dpi,B6 neonatal,all cells,regenerating,0.6809410242665169,3933,8290,0.7863265413850263,4,0.9025757643806293,5,0.4111345211651937,-0.11624922299560292,scarring,no,7.0

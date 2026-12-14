@@ -1,0 +1,6 @@
+cell_type,arm,activation
+fibroblast,zebrafish regenerating,1.0158601707750725
+fibroblast,mouse regenerating,1.1983030213772958
+fibroblast,mouse scarring,0.9522855752275868
+fibroblast,cosine zebrafish vs mouse regenerating,0.8335883548279654
+fibroblast,cosine zebrafish vs mouse scarring,0.6434862376485286

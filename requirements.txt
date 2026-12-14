@@ -17,3 +17,5 @@ scipy
 torch
 umap-learn
 gseapy
+harmonypy
+scvi-tools
