@@ -7,13 +7,14 @@ fitted again and every saved MCMC draw is used, switched on or not:
     posterior_mean  = mean of all draws of the effect
     lower_89/upper_89 = 89% highest density interval (HDI) of all draws
     probability_above_zero = share of draws above 0
-A second fit with a plain Normal(0, 1) prior on every effect (no spike-and-slab) is there for comparison.
+A second fit uses a plain Normal(0, 1) prior on every effect (no spike-and-slab). The Normal fit is the one shown in
+the report as the scCODA pooled plot; the spike-and-slab fit is kept for comparison.
 
 All changes are log2 and relative to the reference cell type (its change is 0 by definition).
 
     import sccoda_full_posterior
     tables = sccoda_full_posterior.run()          # fits once, then reloads the saved draws
-    sccoda_full_posterior.plot(tables["spike_and_slab"], "spike_and_slab")
+    sccoda_full_posterior.plot(tables["normal"])   # the scCODA pooled plot (outputs/report_figures/sccoda_pooled.png)
 """
 import json
 
@@ -176,15 +177,13 @@ def run(accessions=preprocess_data.ACCESSIONS, priors=PRIORS, rerun=False, refer
 
 
 # ---------------- figure ----------------
-def plot(table, prior, study_vs_pooled=None, file_name=None, order="alphabetical", label=""):
-    """Pooled three-panel figure in the report style; dots are posterior means with the 89% HDI of all draws.
+def plot(table, study_vs_pooled=None, file_name="sccoda_pooled.png"):
+    """The scCODA pooled plot of the report: three panels (one per arm), dots are posterior means with the 89% HDI
+    of all draws.
 
-    Cell types whose HDI leaves out 0 in at least one arm are listed first, above a dashed line, and the rest
-    follow in alphabetical order. Filled dot = HDI leaves out 0, open dot = HDI includes 0. Faded shapes are the
-    single-study scCODA changes (heart, fin / digit tip, skin).
-    order (for the top block, and for the whole list if nothing passes): "alphabetical"; "increase" (largest
-    average posterior mean over the three arms first); or "change" (largest change in either direction, in any
-    arm, first).
+    Cell types whose HDI leaves out 0 in at least one arm are listed first, above a dashed line; within each block
+    the cell types with the largest change (either direction, any arm) come first. Faded shapes are the single-study
+    scCODA changes (heart, fin / digit tip, skin).
     """
     if study_vs_pooled is None:
         study_vs_pooled = pd.read_csv(preprocess_data.RESULTS_FOLDER / "cell_type_growth" / "pooled" / "study_vs_pooled.csv")
@@ -193,12 +192,7 @@ def plot(table, prior, study_vs_pooled=None, file_name=None, order="alphabetical
     arm_names = [comparison for comparison, _, _ in ARMS]
     arm_rows = table[table["comparison"].isin(arm_names)]
     arm_means = arm_rows.pivot_table(index="cell_type", columns="comparison", values="posterior_mean")
-    if order == "increase":
-        ranked = list(arm_means.mean(axis=1).sort_values(ascending=False).index)
-    elif order == "change":
-        ranked = list(arm_means.abs().max(axis=1).sort_values(ascending=False).index)
-    else:
-        ranked = sorted(arm_means.index)
+    ranked = list(arm_means.abs().max(axis=1).sort_values(ascending=False).index)
     passing = set(arm_rows.loc[arm_rows["interval_excludes_zero"].astype(bool), "cell_type"])
     top_block = [cell_type for cell_type in ranked if cell_type in passing]
     cell_types = top_block + sorted(cell_type for cell_type in ranked if cell_type not in passing)
@@ -218,8 +212,7 @@ def plot(table, prior, study_vs_pooled=None, file_name=None, order="alphabetical
             y = row_of[row["cell_type"]]
             mean = row["posterior_mean"]
             axis.errorbar(mean, y, xerr=[[mean - row["lower_89"]], [row["upper_89"] - mean]], fmt="o", color=color,
-                          markersize=6, elinewidth=1, capsize=3, capthick=1, zorder=3,
-                          markerfacecolor=color if row["interval_excludes_zero"] else "white")
+                          markersize=6, elinewidth=1, capsize=3, capthick=1, zorder=3)
         studies = study_rows[(study_rows["comparison"] == comparison) & (study_rows["sccoda_log2_change_study"] != 0)
                              & study_rows["cell_type"].isin(cell_types)]
         for _, row in studies.iterrows():
@@ -237,18 +230,12 @@ def plot(table, prior, study_vs_pooled=None, file_name=None, order="alphabetical
     axes[0].invert_yaxis()
 
     legend_handles = [
-        plt.Line2D([], [], marker="o", color="#555555", linewidth=2, label="pooled estimate with 89% interval"),
-        plt.Line2D([], [], marker="o", color="#555555", markerfacecolor="white", linewidth=2,
-                   label="interval includes 0"),
         plt.Line2D([], [], marker="o", linestyle="", color="#999999", alpha=0.6, label="single study: heart"),
         plt.Line2D([], [], marker="^", linestyle="", color="#999999", alpha=0.6, label="single study: fin / digit tip"),
         plt.Line2D([], [], marker="s", linestyle="", color="#999999", alpha=0.6, label="single study: skin"),
     ]
-    figure.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=5, frameon=False,
+    figure.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False,
                   fontsize=8.5)
     FIGURE_FOLDER.mkdir(parents=True, exist_ok=True)
-    if file_name is None:
-        ending = "" if order == "alphabetical" else f"_sorted_by_{order}"
-        file_name = f"sccoda_pooled_three_tissues_full_posterior_{prior}{label}{ending}.png"
     figure.savefig(FIGURE_FOLDER / file_name, dpi=200, bbox_inches="tight")
     return figure

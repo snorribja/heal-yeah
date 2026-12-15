@@ -8,7 +8,7 @@ Numbers match the sections in the "Final report outline" doc.
 | fig01_model_architectures.png | 3.4 | scCODA, scGen and DisCoVR architectures (simplified stack) |
 | fig01b_pipeline_diagram.png/.pdf | 3 | Pipeline flowchart (optional, pick one of fig01/fig01b) |
 | fig02_cross_species_ortholog_correlation.png | 4.1 | 10 of 13 zebrafish types match their mouse type |
-| fig03_sccoda_pooled_three_references.png | 4.2 | Pooled scCODA log2 change, pooled over 3 reference types (fibroblast, endothelial, mural); poster version in alternates/ |
+| fig03_sccoda_pooled.png | 4.2 | The scCODA pooled plot: full posterior of the pooled fit (Normal prior, fibroblast reference), 89% HDI; cell types above the dashed line have an interval that leaves out 0 in at least one arm. Script: tests/make_sccoda_pooled_plot.py |
 | fig04_activation_heatmap_full_run.png | 4.3 | Activation per cell type, all 128,824 cells, 3 models |
 | fig05_integration_umaps.png | 4.4 | Integration UMAPs by species and cell type |
 | fig06_discovr_z_w_pca.png | 4.4 | PCA of DisCoVR z (by cell type) and w (by species) |
@@ -27,7 +27,7 @@ A09 direction cosine by tissue across DisCoVR settings, A10 DisCoVR species-part
 A11 zebrafish-only genes, A12 Hallmark gene-set differences.
 
 ## alternates/
-Other versions to choose from: scCODA full posterior, direction with absolute cosine, activation heatmap with min 20 cells.
+Other versions to choose from: direction with absolute cosine, activation heatmap with min 20 cells.
 
 ## with_ppca_scvi/
 Same analyses with five latent spaces (PCA, pPCA, scGen, scVI, DisCoVR z), from the saved integration latents

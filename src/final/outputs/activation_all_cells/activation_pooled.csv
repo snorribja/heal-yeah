@@ -1,0 +1,337 @@
+cell_type,arm,activation,model
+b_cell,zebrafish regenerating,0.2994851158672365,pPCA
+b_cell,mouse regenerating,0.9803757852669761,pPCA
+b_cell,mouse scarring,,pPCA
+basal_keratinocyte,zebrafish regenerating,0.7133508413956157,pPCA
+basal_keratinocyte,mouse regenerating,,pPCA
+basal_keratinocyte,mouse scarring,0.5169259990077135,pPCA
+cardiomyocyte,zebrafish regenerating,0.3534184454768028,pPCA
+cardiomyocyte,mouse regenerating,0.7969019055451784,pPCA
+cardiomyocyte,mouse scarring,,pPCA
+dendritic_cell,zebrafish regenerating,,pPCA
+dendritic_cell,mouse regenerating,0.7502325033093024,pPCA
+dendritic_cell,mouse scarring,0.883891894142345,pPCA
+endothelial,zebrafish regenerating,0.3400823042552611,pPCA
+endothelial,mouse regenerating,1.013862528824843,pPCA
+endothelial,mouse scarring,0.826300245279142,pPCA
+erythroid,zebrafish regenerating,0.2970589997606169,pPCA
+erythroid,mouse regenerating,1.1609428241547433,pPCA
+erythroid,mouse scarring,0.3598083438482856,pPCA
+fibroblast,zebrafish regenerating,0.8680047058090634,pPCA
+fibroblast,mouse regenerating,1.0083976949370685,pPCA
+fibroblast,mouse scarring,0.936092511570223,pPCA
+lymphatic_endothelial,zebrafish regenerating,,pPCA
+lymphatic_endothelial,mouse regenerating,,pPCA
+lymphatic_endothelial,mouse scarring,0.8562566617752353,pPCA
+macrophage,zebrafish regenerating,0.6231287811481254,pPCA
+macrophage,mouse regenerating,0.9088984127653622,pPCA
+macrophage,mouse scarring,0.8775368540813228,pPCA
+mural,zebrafish regenerating,0.6267647319987413,pPCA
+mural,mouse regenerating,1.038623725879104,pPCA
+mural,mouse scarring,0.9623643117488783,pPCA
+neutrophil,zebrafish regenerating,0.7710369241612903,pPCA
+neutrophil,mouse regenerating,0.7141604508021998,pPCA
+neutrophil,mouse scarring,0.33159349508443686,pPCA
+osteo_chondro,zebrafish regenerating,0.3809845653577373,pPCA
+osteo_chondro,mouse regenerating,,pPCA
+osteo_chondro,mouse scarring,,pPCA
+pigment,zebrafish regenerating,0.3470264591898859,pPCA
+pigment,mouse regenerating,,pPCA
+pigment,mouse scarring,,pPCA
+schwann_neural,zebrafish regenerating,,pPCA
+schwann_neural,mouse regenerating,1.2476088920406778,pPCA
+schwann_neural,mouse scarring,1.0659828108450033,pPCA
+suprabasal_keratinocyte,zebrafish regenerating,0.5199251780385994,pPCA
+suprabasal_keratinocyte,mouse regenerating,0.6857329545555801,pPCA
+suprabasal_keratinocyte,mouse scarring,0.5685747892723496,pPCA
+t_nk_cell,zebrafish regenerating,0.32389149389801636,pPCA
+t_nk_cell,mouse regenerating,0.8047222553004653,pPCA
+t_nk_cell,mouse scarring,0.9578756642492039,pPCA
+b_cell,zebrafish regenerating,0.36541637742799743,scVI
+b_cell,mouse regenerating,0.9132773923818505,scVI
+b_cell,mouse scarring,,scVI
+basal_keratinocyte,zebrafish regenerating,0.7773701811847761,scVI
+basal_keratinocyte,mouse regenerating,,scVI
+basal_keratinocyte,mouse scarring,0.46436375668588376,scVI
+cardiomyocyte,zebrafish regenerating,0.46615471915138146,scVI
+cardiomyocyte,mouse regenerating,0.7867640219661147,scVI
+cardiomyocyte,mouse scarring,,scVI
+dendritic_cell,zebrafish regenerating,,scVI
+dendritic_cell,mouse regenerating,0.6399600413151875,scVI
+dendritic_cell,mouse scarring,0.8921013609425699,scVI
+endothelial,zebrafish regenerating,0.42747383325539295,scVI
+endothelial,mouse regenerating,1.0377272907075243,scVI
+endothelial,mouse scarring,0.8501159277751376,scVI
+erythroid,zebrafish regenerating,0.3222356518990562,scVI
+erythroid,mouse regenerating,0.8252526445729051,scVI
+erythroid,mouse scarring,0.4306982311206545,scVI
+fibroblast,zebrafish regenerating,0.9703360761858901,scVI
+fibroblast,mouse regenerating,0.9324021027618234,scVI
+fibroblast,mouse scarring,0.9245744235950699,scVI
+lymphatic_endothelial,zebrafish regenerating,,scVI
+lymphatic_endothelial,mouse regenerating,,scVI
+lymphatic_endothelial,mouse scarring,0.9117542060590047,scVI
+macrophage,zebrafish regenerating,0.6446459423253902,scVI
+macrophage,mouse regenerating,1.035531007062766,scVI
+macrophage,mouse scarring,1.0269209396720076,scVI
+mural,zebrafish regenerating,0.6767672128524429,scVI
+mural,mouse regenerating,0.9479481109590996,scVI
+mural,mouse scarring,0.9849776453060063,scVI
+neutrophil,zebrafish regenerating,0.8592324557443831,scVI
+neutrophil,mouse regenerating,0.7574155803082043,scVI
+neutrophil,mouse scarring,0.33954537261288803,scVI
+osteo_chondro,zebrafish regenerating,0.39654191760564095,scVI
+osteo_chondro,mouse regenerating,,scVI
+osteo_chondro,mouse scarring,,scVI
+pigment,zebrafish regenerating,0.3456723338153827,scVI
+pigment,mouse regenerating,,scVI
+pigment,mouse scarring,,scVI
+schwann_neural,zebrafish regenerating,,scVI
+schwann_neural,mouse regenerating,1.4371436184039954,scVI
+schwann_neural,mouse scarring,1.1604847472646587,scVI
+suprabasal_keratinocyte,zebrafish regenerating,0.5443123276065308,scVI
+suprabasal_keratinocyte,mouse regenerating,0.9411515465082356,scVI
+suprabasal_keratinocyte,mouse scarring,0.7231945643788432,scVI
+t_nk_cell,zebrafish regenerating,0.28034956092870594,scVI
+t_nk_cell,mouse regenerating,0.7950639635287735,scVI
+t_nk_cell,mouse scarring,1.237079654006439,scVI
+b_cell,zebrafish regenerating,0.254580328843023,scGen
+b_cell,mouse regenerating,0.6783253921244934,scGen
+b_cell,mouse scarring,,scGen
+basal_keratinocyte,zebrafish regenerating,0.5030473646817483,scGen
+basal_keratinocyte,mouse regenerating,,scGen
+basal_keratinocyte,mouse scarring,0.40220986502611666,scGen
+cardiomyocyte,zebrafish regenerating,0.3487881561713122,scGen
+cardiomyocyte,mouse regenerating,0.5694603010594,scGen
+cardiomyocyte,mouse scarring,,scGen
+dendritic_cell,zebrafish regenerating,,scGen
+dendritic_cell,mouse regenerating,0.6314358901424629,scGen
+dendritic_cell,mouse scarring,0.7227648331411571,scGen
+endothelial,zebrafish regenerating,0.317393689098187,scGen
+endothelial,mouse regenerating,0.6054788562353807,scGen
+endothelial,mouse scarring,0.5334610478499477,scGen
+erythroid,zebrafish regenerating,0.25851509607256795,scGen
+erythroid,mouse regenerating,0.6857127393317841,scGen
+erythroid,mouse scarring,0.3473872973199981,scGen
+fibroblast,zebrafish regenerating,0.5510783601674212,scGen
+fibroblast,mouse regenerating,0.5751836475341927,scGen
+fibroblast,mouse scarring,0.5787607424280845,scGen
+lymphatic_endothelial,zebrafish regenerating,,scGen
+lymphatic_endothelial,mouse regenerating,,scGen
+lymphatic_endothelial,mouse scarring,0.6411028450419335,scGen
+macrophage,zebrafish regenerating,0.4548621514188871,scGen
+macrophage,mouse regenerating,0.6832297579183491,scGen
+macrophage,mouse scarring,0.6187938582207828,scGen
+mural,zebrafish regenerating,0.5023984622909721,scGen
+mural,mouse regenerating,0.6245555274700267,scGen
+mural,mouse scarring,0.6146360921145351,scGen
+neutrophil,zebrafish regenerating,0.6254328836046095,scGen
+neutrophil,mouse regenerating,0.5976199785071985,scGen
+neutrophil,mouse scarring,0.33850409995565073,scGen
+osteo_chondro,zebrafish regenerating,0.31496173871110655,scGen
+osteo_chondro,mouse regenerating,,scGen
+osteo_chondro,mouse scarring,,scGen
+pigment,zebrafish regenerating,0.30083490503192584,scGen
+pigment,mouse regenerating,,scGen
+pigment,mouse scarring,,scGen
+schwann_neural,zebrafish regenerating,,scGen
+schwann_neural,mouse regenerating,0.7740920995442335,scGen
+schwann_neural,mouse scarring,0.6846682602622032,scGen
+suprabasal_keratinocyte,zebrafish regenerating,0.4090079538994406,scGen
+suprabasal_keratinocyte,mouse regenerating,0.6954446074276696,scGen
+suprabasal_keratinocyte,mouse scarring,0.5063699369636909,scGen
+t_nk_cell,zebrafish regenerating,0.2496062023942509,scGen
+t_nk_cell,mouse regenerating,0.5602772401604981,scGen
+t_nk_cell,mouse scarring,0.7193931354803819,scGen
+b_cell,zebrafish regenerating,0.2704022070421912,DisCoVR z
+b_cell,mouse regenerating,1.1030593952143561,DisCoVR z
+b_cell,mouse scarring,,DisCoVR z
+basal_keratinocyte,zebrafish regenerating,0.9544204646041878,DisCoVR z
+basal_keratinocyte,mouse regenerating,,DisCoVR z
+basal_keratinocyte,mouse scarring,0.5680295390514895,DisCoVR z
+cardiomyocyte,zebrafish regenerating,0.4060323351800587,DisCoVR z
+cardiomyocyte,mouse regenerating,0.38832491643065814,DisCoVR z
+cardiomyocyte,mouse scarring,,DisCoVR z
+dendritic_cell,zebrafish regenerating,,DisCoVR z
+dendritic_cell,mouse regenerating,0.5160996718145983,DisCoVR z
+dendritic_cell,mouse scarring,0.9262776085345541,DisCoVR z
+endothelial,zebrafish regenerating,0.3704124883929888,DisCoVR z
+endothelial,mouse regenerating,1.456902764992724,DisCoVR z
+endothelial,mouse scarring,1.1768020883671977,DisCoVR z
+erythroid,zebrafish regenerating,0.3063209126656294,DisCoVR z
+erythroid,mouse regenerating,1.0114101726103655,DisCoVR z
+erythroid,mouse scarring,0.4502734942150617,DisCoVR z
+fibroblast,zebrafish regenerating,1.2332388494521689,DisCoVR z
+fibroblast,mouse regenerating,1.4210872704562276,DisCoVR z
+fibroblast,mouse scarring,1.289953176259458,DisCoVR z
+lymphatic_endothelial,zebrafish regenerating,,DisCoVR z
+lymphatic_endothelial,mouse regenerating,,DisCoVR z
+lymphatic_endothelial,mouse scarring,0.8326898829870746,DisCoVR z
+macrophage,zebrafish regenerating,0.6359221186228524,DisCoVR z
+macrophage,mouse regenerating,1.0683497040485537,DisCoVR z
+macrophage,mouse scarring,0.980396953598134,DisCoVR z
+mural,zebrafish regenerating,0.7776916299875354,DisCoVR z
+mural,mouse regenerating,1.1705860159340644,DisCoVR z
+mural,mouse scarring,1.1328399352611458,DisCoVR z
+neutrophil,zebrafish regenerating,1.1055973040987963,DisCoVR z
+neutrophil,mouse regenerating,0.9351262737767368,DisCoVR z
+neutrophil,mouse scarring,0.37898652044062414,DisCoVR z
+osteo_chondro,zebrafish regenerating,0.4740851636929634,DisCoVR z
+osteo_chondro,mouse regenerating,,DisCoVR z
+osteo_chondro,mouse scarring,,DisCoVR z
+pigment,zebrafish regenerating,0.46175987925557915,DisCoVR z
+pigment,mouse regenerating,,DisCoVR z
+pigment,mouse scarring,,DisCoVR z
+schwann_neural,zebrafish regenerating,,DisCoVR z
+schwann_neural,mouse regenerating,1.7154052743804784,DisCoVR z
+schwann_neural,mouse scarring,1.5071127789985246,DisCoVR z
+suprabasal_keratinocyte,zebrafish regenerating,0.6295567954838586,DisCoVR z
+suprabasal_keratinocyte,mouse regenerating,1.0506188739847944,DisCoVR z
+suprabasal_keratinocyte,mouse scarring,0.9006745901190305,DisCoVR z
+t_nk_cell,zebrafish regenerating,0.3636034880999195,DisCoVR z
+t_nk_cell,mouse regenerating,0.80110888949285,DisCoVR z
+t_nk_cell,mouse scarring,1.1969311182843496,DisCoVR z
+b_cell,zebrafish regenerating,0.29630927382398875,DisCoVR w
+b_cell,mouse regenerating,0.9214989489018179,DisCoVR w
+b_cell,mouse scarring,,DisCoVR w
+basal_keratinocyte,zebrafish regenerating,1.0728047010912634,DisCoVR w
+basal_keratinocyte,mouse regenerating,,DisCoVR w
+basal_keratinocyte,mouse scarring,0.4599246548408303,DisCoVR w
+cardiomyocyte,zebrafish regenerating,0.4298153395675579,DisCoVR w
+cardiomyocyte,mouse regenerating,0.6996535839482059,DisCoVR w
+cardiomyocyte,mouse scarring,,DisCoVR w
+dendritic_cell,zebrafish regenerating,,DisCoVR w
+dendritic_cell,mouse regenerating,0.7309553665133659,DisCoVR w
+dendritic_cell,mouse scarring,1.0843855838967864,DisCoVR w
+endothelial,zebrafish regenerating,0.5343056657412855,DisCoVR w
+endothelial,mouse regenerating,0.7346622518931786,DisCoVR w
+endothelial,mouse scarring,0.7093714842783443,DisCoVR w
+erythroid,zebrafish regenerating,0.3358724322926137,DisCoVR w
+erythroid,mouse regenerating,0.860520619744517,DisCoVR w
+erythroid,mouse scarring,0.3459341093605261,DisCoVR w
+fibroblast,zebrafish regenerating,1.212314663596604,DisCoVR w
+fibroblast,mouse regenerating,0.880918645726015,DisCoVR w
+fibroblast,mouse scarring,1.037398145269663,DisCoVR w
+lymphatic_endothelial,zebrafish regenerating,,DisCoVR w
+lymphatic_endothelial,mouse regenerating,,DisCoVR w
+lymphatic_endothelial,mouse scarring,1.0813810493446665,DisCoVR w
+macrophage,zebrafish regenerating,0.6892880062477241,DisCoVR w
+macrophage,mouse regenerating,1.2360807842966448,DisCoVR w
+macrophage,mouse scarring,1.239782851722846,DisCoVR w
+mural,zebrafish regenerating,0.9101165120746035,DisCoVR w
+mural,mouse regenerating,1.0689341657662994,DisCoVR w
+mural,mouse scarring,1.1432201976928977,DisCoVR w
+neutrophil,zebrafish regenerating,0.8566557781027,DisCoVR w
+neutrophil,mouse regenerating,0.7680873141534349,DisCoVR w
+neutrophil,mouse scarring,0.4111956712940545,DisCoVR w
+osteo_chondro,zebrafish regenerating,0.5126782865011337,DisCoVR w
+osteo_chondro,mouse regenerating,,DisCoVR w
+osteo_chondro,mouse scarring,,DisCoVR w
+pigment,zebrafish regenerating,0.4115979979660888,DisCoVR w
+pigment,mouse regenerating,,DisCoVR w
+pigment,mouse scarring,,DisCoVR w
+schwann_neural,zebrafish regenerating,,DisCoVR w
+schwann_neural,mouse regenerating,1.1060283068060712,DisCoVR w
+schwann_neural,mouse scarring,0.8939543234850027,DisCoVR w
+suprabasal_keratinocyte,zebrafish regenerating,0.6707802742820943,DisCoVR w
+suprabasal_keratinocyte,mouse regenerating,1.300323165278511,DisCoVR w
+suprabasal_keratinocyte,mouse scarring,0.7485726815832995,DisCoVR w
+t_nk_cell,zebrafish regenerating,0.36142551671756673,DisCoVR w
+t_nk_cell,mouse regenerating,0.7165378851640776,DisCoVR w
+t_nk_cell,mouse scarring,1.2325552361066832,DisCoVR w
+b_cell,zebrafish regenerating,0.3653476508620896,conformal AE z
+b_cell,mouse regenerating,0.6963592844941553,conformal AE z
+b_cell,mouse scarring,,conformal AE z
+basal_keratinocyte,zebrafish regenerating,1.2328640116723504,conformal AE z
+basal_keratinocyte,mouse regenerating,,conformal AE z
+basal_keratinocyte,mouse scarring,0.5276022414740977,conformal AE z
+cardiomyocyte,zebrafish regenerating,0.5609278731454753,conformal AE z
+cardiomyocyte,mouse regenerating,0.7097563444515002,conformal AE z
+cardiomyocyte,mouse scarring,,conformal AE z
+dendritic_cell,zebrafish regenerating,,conformal AE z
+dendritic_cell,mouse regenerating,1.0071433995367602,conformal AE z
+dendritic_cell,mouse scarring,1.0438340820182992,conformal AE z
+endothelial,zebrafish regenerating,0.41818541487933975,conformal AE z
+endothelial,mouse regenerating,0.9796223176219521,conformal AE z
+endothelial,mouse scarring,0.9122984074007308,conformal AE z
+erythroid,zebrafish regenerating,0.27896796583438155,conformal AE z
+erythroid,mouse regenerating,0.7869250382505651,conformal AE z
+erythroid,mouse scarring,0.5027576966991126,conformal AE z
+fibroblast,zebrafish regenerating,1.4772133110534287,conformal AE z
+fibroblast,mouse regenerating,0.8747135909334408,conformal AE z
+fibroblast,mouse scarring,0.9545323390171395,conformal AE z
+lymphatic_endothelial,zebrafish regenerating,,conformal AE z
+lymphatic_endothelial,mouse regenerating,,conformal AE z
+lymphatic_endothelial,mouse scarring,1.3865875485603891,conformal AE z
+macrophage,zebrafish regenerating,0.6783810793844381,conformal AE z
+macrophage,mouse regenerating,1.1008647001783096,conformal AE z
+macrophage,mouse scarring,1.026893157153159,conformal AE z
+mural,zebrafish regenerating,0.6192067959453856,conformal AE z
+mural,mouse regenerating,0.9557859838826483,conformal AE z
+mural,mouse scarring,1.068389759861012,conformal AE z
+neutrophil,zebrafish regenerating,0.9131308776993523,conformal AE z
+neutrophil,mouse regenerating,0.36575325085450033,conformal AE z
+neutrophil,mouse scarring,0.4014413270059862,conformal AE z
+osteo_chondro,zebrafish regenerating,0.4965297787346471,conformal AE z
+osteo_chondro,mouse regenerating,,conformal AE z
+osteo_chondro,mouse scarring,,conformal AE z
+pigment,zebrafish regenerating,0.3516926953861528,conformal AE z
+pigment,mouse regenerating,,conformal AE z
+pigment,mouse scarring,,conformal AE z
+schwann_neural,zebrafish regenerating,,conformal AE z
+schwann_neural,mouse regenerating,1.426693460702029,conformal AE z
+schwann_neural,mouse scarring,1.2035982928014257,conformal AE z
+suprabasal_keratinocyte,zebrafish regenerating,0.6295416893834994,conformal AE z
+suprabasal_keratinocyte,mouse regenerating,0.9041197512557172,conformal AE z
+suprabasal_keratinocyte,mouse scarring,0.9494595069434405,conformal AE z
+t_nk_cell,zebrafish regenerating,0.3600584341457555,conformal AE z
+t_nk_cell,mouse regenerating,0.5829094587778711,conformal AE z
+t_nk_cell,mouse scarring,0.8163209170295289,conformal AE z
+b_cell,zebrafish regenerating,0.27348928799406996,conformal AE w
+b_cell,mouse regenerating,1.5331847168814499,conformal AE w
+b_cell,mouse scarring,,conformal AE w
+basal_keratinocyte,zebrafish regenerating,0.7746662215071713,conformal AE w
+basal_keratinocyte,mouse regenerating,,conformal AE w
+basal_keratinocyte,mouse scarring,0.5886825942616156,conformal AE w
+cardiomyocyte,zebrafish regenerating,0.4963267091698164,conformal AE w
+cardiomyocyte,mouse regenerating,0.6003564458062528,conformal AE w
+cardiomyocyte,mouse scarring,,conformal AE w
+dendritic_cell,zebrafish regenerating,,conformal AE w
+dendritic_cell,mouse regenerating,0.9396258884458863,conformal AE w
+dendritic_cell,mouse scarring,1.211581187811845,conformal AE w
+endothelial,zebrafish regenerating,0.4249210302961717,conformal AE w
+endothelial,mouse regenerating,1.3150603130741296,conformal AE w
+endothelial,mouse scarring,1.0425038358628562,conformal AE w
+erythroid,zebrafish regenerating,0.2809502100834479,conformal AE w
+erythroid,mouse regenerating,1.550045795212584,conformal AE w
+erythroid,mouse scarring,0.30807963192505705,conformal AE w
+fibroblast,zebrafish regenerating,1.1151522338415425,conformal AE w
+fibroblast,mouse regenerating,1.302087157252548,conformal AE w
+fibroblast,mouse scarring,1.1135364407122939,conformal AE w
+lymphatic_endothelial,zebrafish regenerating,,conformal AE w
+lymphatic_endothelial,mouse regenerating,,conformal AE w
+lymphatic_endothelial,mouse scarring,1.0500024107826702,conformal AE w
+macrophage,zebrafish regenerating,0.5902563845610096,conformal AE w
+macrophage,mouse regenerating,1.2748626473839249,conformal AE w
+macrophage,mouse scarring,1.200273545247858,conformal AE w
+mural,zebrafish regenerating,1.0135338353461933,conformal AE w
+mural,mouse regenerating,1.430316736494169,conformal AE w
+mural,mouse scarring,1.3026065039791674,conformal AE w
+neutrophil,zebrafish regenerating,0.8089978960198279,conformal AE w
+neutrophil,mouse regenerating,1.0093656536943825,conformal AE w
+neutrophil,mouse scarring,0.4480750440034723,conformal AE w
+osteo_chondro,zebrafish regenerating,0.45932828688267013,conformal AE w
+osteo_chondro,mouse regenerating,,conformal AE w
+osteo_chondro,mouse scarring,,conformal AE w
+pigment,zebrafish regenerating,0.5453278202527365,conformal AE w
+pigment,mouse regenerating,,conformal AE w
+pigment,mouse scarring,,conformal AE w
+schwann_neural,zebrafish regenerating,,conformal AE w
+schwann_neural,mouse regenerating,2.004525823930049,conformal AE w
+schwann_neural,mouse scarring,1.425835263082319,conformal AE w
+suprabasal_keratinocyte,zebrafish regenerating,0.6364287099713355,conformal AE w
+suprabasal_keratinocyte,mouse regenerating,1.095560609089532,conformal AE w
+suprabasal_keratinocyte,mouse scarring,0.8653424520108838,conformal AE w
+t_nk_cell,zebrafish regenerating,0.3655423474095037,conformal AE w
+t_nk_cell,mouse regenerating,1.1808504857638957,conformal AE w
+t_nk_cell,mouse scarring,1.4656967577553213,conformal AE w

@@ -125,7 +125,7 @@ def zebrafish_vs_mouse_direction(activations):
     return pd.DataFrame(rows)
 
 
-def plot_direction(directions, file_path):
+def plot_direction(directions, file_path, model_name="DisCoVR z"):
     # narrow and tall (for the poster): legend under the plot, long title on two lines
     figure, axis = plt.subplots(figsize=(0.7 * len(directions) + 1.5, 5))
     x = np.arange(len(directions))
@@ -135,7 +135,7 @@ def plot_direction(directions, file_path):
     cell_type_labels = [cell_type.replace("_", " ") for cell_type in directions["cell_type"]]
     axis.set_xticks(x, cell_type_labels, rotation=45, ha="right", rotation_mode="anchor", fontsize=9)
     axis.set_ylabel("cosine similarity of injury shifts in z")
-    axis.set_title("Discover z: zebrafish injury shift vs\nmouse regenerating and scarring shifts",
+    axis.set_title(f"{model_name}: zebrafish injury shift vs\nmouse regenerating and scarring shifts",
                    loc="left", fontweight="bold", fontsize=9)
     figure.tight_layout()
     figure.legend(loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=2, frameon=False, fontsize=9,
