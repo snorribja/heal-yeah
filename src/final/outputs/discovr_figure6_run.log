@@ -1,0 +1,26 @@
+GSE145980: 27930 cells, 35117 genes, 7 samples, zebrafish heart
+GSE137971: 18674 cells, 24326 genes, 8 samples, zebrafish fin
+GSE306419: 29488 cells, 25432 genes, 4 samples, zebrafish skin
+GSE153480: 17664 cells, 28692 genes, 8 samples, mouse heart
+GSE135985: 18785 cells, 32455 genes, 9 samples, mouse digit_tip
+GSE155678: 16283 cells, 28001 genes, 7 samples, mouse skin
+both species (matched genes) (128824, 2000)
+                      count   mean    std    min    25%    50%    75%    max
+observed_mean        2000.0  0.279  0.482  0.000  0.037  0.123  0.318  5.850
+observed_variance    2000.0  0.662  0.938  0.001  0.097  0.323  0.814  8.759
+observed_between     2000.0  0.057  0.261  0.000  0.000  0.003  0.019  6.818
+decoded_z_mean       2000.0  0.738  0.818  0.006  0.177  0.455  0.975  6.127
+decoded_z_variance   2000.0  0.235  0.371  0.000  0.020  0.094  0.302  4.897
+decoded_z_between    2000.0  0.001  0.001  0.000  0.000  0.000  0.001  0.017
+decoded_zw_mean      2000.0  0.546  0.648  0.002  0.125  0.346  0.712  5.962
+decoded_zw_variance  2000.0  0.493  0.668  0.000  0.082  0.260  0.644  7.849
+decoded_zw_between   2000.0  0.104  0.311  0.000  0.002  0.014  0.073  6.796
+sampled_z_mean       2000.0  0.356  0.597  0.002  0.047  0.141  0.384  5.983
+sampled_z_variance   2000.0  0.686  0.894  0.004  0.105  0.319  0.872  7.190
+sampled_z_between    2000.0  0.002  0.004  0.000  0.000  0.000  0.001  0.038
+sampled_zw_mean      2000.0  0.284  0.481  0.000  0.041  0.127  0.323  5.803
+sampled_zw_variance  2000.0  0.673  0.921  0.001  0.108  0.337  0.829  8.435
+sampled_zw_between   2000.0  0.055  0.241  0.000  0.000  0.003  0.020  6.288
+/opt/miniconda3/envs/huanglab/lib/python3.12/site-packages/umap/umap_.py:1952: UserWarning: n_jobs value 1 overridden to 1 by setting random_state. Use no seed for parallelism.
+  warn(
+done

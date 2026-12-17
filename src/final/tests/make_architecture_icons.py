@@ -135,7 +135,7 @@ def draw_scgen(axis):
     axis.text(4.75, 3.05, "injury = shift $\\delta$\nin $z$", ha="center", va="center", fontsize=8.5)
 
 
-def draw_discover(axis):
+def draw_discover(axis, show_adversary=True):
     setup(axis, "DisCoVR")
     box(axis, 0.0, 1.2, 0.5, 1.9, INPUT_COLOR, "$x$")
     box(axis, 0.0, 0.25, 0.5, 0.65, "#e8def5", "$y$", font_size=9)
@@ -159,28 +159,30 @@ def draw_discover(axis):
     arrow(axis, (2.35, 2.95), (2.8, 3.2))
     box(axis, 3.8, 2.85, 0.45, 0.7, OUTPUT_COLOR, "$\\hat{x}_z$", font_size=8)
     arrow(axis, (3.6, 3.2), (3.8, 3.2))
-    box(axis, 4.5, 2.8, 1.35, 0.8, "#fbe3e3", "adversary:\nspecies?", font_size=8)
-    arrow(axis, (4.25, 3.2), (4.5, 3.2))
+    if show_adversary:
+        box(axis, 4.5, 2.8, 1.35, 0.8, "#fbe3e3", "adversary:\nspecies?", font_size=8)
+        arrow(axis, (4.25, 3.2), (4.5, 3.2))
     axis.text(1.95 + 0.1, 0.45, "$z$ shared, $w$ species", ha="left", fontsize=8.5)
 
 
 
 DRAWINGS = {"scCODA": draw_sccoda, "scGen": draw_scgen, "Discover": draw_discover}
 
-figure, axes = plt.subplots(1, 3, figsize=(11, 2.9), gridspec_kw=dict(wspace=0.08))
-for axis, draw in zip(axes, DRAWINGS.values()):
-    draw(axis)
-figure.savefig(FIGURE_FOLDER / "architecture_icons.png", dpi=250, bbox_inches="tight")
-plt.close(figure)
-
-figure, axes = plt.subplots(3, 1, figsize=(3.9, 9.4), gridspec_kw=dict(hspace=0.22))
-for axis, draw in zip(axes, DRAWINGS.values()):
-    draw(axis)
-figure.savefig(FIGURE_FOLDER / "architecture_icons_vertical.png", dpi=250, bbox_inches="tight")
-plt.close(figure)
-for name, draw in DRAWINGS.items():
-    figure, axis = plt.subplots(figsize=(3.7, 2.9))
-    draw(axis)
-    figure.savefig(FIGURE_FOLDER / f"architecture_icon_{name}.png", dpi=250, bbox_inches="tight")
+if __name__ == "__main__":
+    figure, axes = plt.subplots(1, 3, figsize=(11, 2.9), gridspec_kw=dict(wspace=0.08))
+    for axis, draw in zip(axes, DRAWINGS.values()):
+        draw(axis)
+    figure.savefig(FIGURE_FOLDER / "architecture_icons.png", dpi=250, bbox_inches="tight")
     plt.close(figure)
-print("saved to", FIGURE_FOLDER.resolve())
+
+    figure, axes = plt.subplots(3, 1, figsize=(3.9, 9.4), gridspec_kw=dict(hspace=0.22))
+    for axis, draw in zip(axes, DRAWINGS.values()):
+        draw(axis)
+    figure.savefig(FIGURE_FOLDER / "architecture_icons_vertical.png", dpi=250, bbox_inches="tight")
+    plt.close(figure)
+    for name, draw in DRAWINGS.items():
+        figure, axis = plt.subplots(figsize=(3.7, 2.9))
+        draw(axis)
+        figure.savefig(FIGURE_FOLDER / f"architecture_icon_{name}.png", dpi=250, bbox_inches="tight")
+        plt.close(figure)
+    print("saved to", FIGURE_FOLDER.resolve())

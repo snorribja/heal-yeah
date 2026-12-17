@@ -1,0 +1,4 @@
+model,identical,median_best_dimension_correlation,activation_spearman,number_of_groups
+DisCoVR z,True,1.0,1.0,109
+DisCoVR w,True,1.0,1.0,109
+scGen,True,1.0,1.0,109

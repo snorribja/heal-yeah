@@ -331,7 +331,7 @@ def plot_scores(scores, file_path=None):
         if column == "species_knn_accuracy":
             axis.axvline(0.5, color="black", linewidth=0.6, linestyle="--")
         for number, value in enumerate(scores[column]):
-            axis.text(value + 0.01, number, f"{value:.2f}", va="center", fontsize=7)
+            axis.text(max(value, 0) + 0.01, number, f"{value:.2f}", va="center", fontsize=7)   # right of the bar or of 0
         axis.spines[["top", "right"]].set_visible(False)
     if file_path:
         figure.savefig(file_path, dpi=300, bbox_inches="tight")

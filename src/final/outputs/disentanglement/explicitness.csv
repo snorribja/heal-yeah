@@ -1,0 +1,29 @@
+factor,explicitness,model
+species,1.0,pPCA
+tissue,0.9911239992601423,pPCA
+cell_type,0.9927177314167678,pPCA
+phase,0.6642571304984983,pPCA
+species,0.5780747152527668,scVI
+tissue,0.652747771555388,scVI
+cell_type,0.9889093475274405,scVI
+phase,0.629723459341177,scVI
+species,0.9999773009291486,scGen
+tissue,0.9663585460053405,scGen
+cell_type,0.9882164023549801,scGen
+phase,0.5805385027014015,scGen
+species,0.3826802726578763,DisCoVR z
+tissue,0.9049749880832487,DisCoVR z
+cell_type,0.9648420757250347,DisCoVR z
+phase,0.6866115000948652,DisCoVR z
+species,1.0,DisCoVR w
+tissue,0.8837502740461225,DisCoVR w
+cell_type,0.8964786401087362,DisCoVR w
+phase,0.6870804103868751,DisCoVR w
+species,0.9472431558097851,conformal AE z
+tissue,0.8720413859396012,conformal AE z
+cell_type,0.8958175415798806,conformal AE z
+phase,0.6060754956993037,conformal AE z
+species,1.0,conformal AE w
+tissue,0.9662813587363317,conformal AE w
+cell_type,0.9364333113777258,conformal AE w
+phase,0.6209752060711883,conformal AE w

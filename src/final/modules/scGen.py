@@ -138,6 +138,20 @@ class ScGen:
         self.network.eval()
         return self.network.decoder(torch.tensor(latent, dtype=torch.float32, device=DEVICE)).cpu().numpy()
 
+    # ---------------- saving ----------------
+    def save(self, path):
+        torch.save(dict(genes=self.genes, history=self.history, weights=self.network.state_dict()), path)
+
+    @classmethod
+    def load(cls, path):
+        saved = torch.load(path, weights_only=False)
+        model = cls()
+        model.genes, model.history = saved["genes"], saved["history"]
+        model.network = Network(len(model.genes)).to(DEVICE)
+        model.network.load_state_dict(saved["weights"])
+        model.network.eval()
+        return model
+
 
 # ---------------- the injury response ----------------
 def sample_means(latent, samples):

@@ -1,7 +1,7 @@
-"""Disentanglement metrics (MIG, DCI, block-level z/w) on the final all-cells latents. Run from src/final/tests/.
+"""Disentanglement metrics (MIG, DCI, modularity, explicitness, block-level z/w) on the final all-cells latents. Run from src/final/tests/.
 
 Reads outputs/latent_comparison_all_cells/latents/ and umap_coordinates.csv (cell labels), and injury phase from
-data/preprocessed/design.csv. Writes outputs/disentanglement/{mig,dci,block}.csv. About 2 minutes.
+data/preprocessed/design.csv. Writes outputs/disentanglement/{mig,dci,block,modularity,explicitness}.csv. About 2 minutes.
 Then run make_disentanglement_figure.py for the figure.
 """
 import sys
