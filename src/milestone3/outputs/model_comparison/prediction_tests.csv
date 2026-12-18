@@ -1,8 +1,0 @@
-model,compared_with,cell_types,wins,median_difference,wilcoxon_p_value
-scGen,no change,15,9,0.004078006623953967,0.5614013671875
-Discover,no change,15,6,-0.0146856831168376,0.638671875
-Discover,scGen,15,4,-0.02846310303407218,0.359130859375
-"Discover, shift from other species",no change,8,3,-0.0072711132183087,0.4609375
-"Discover, shift from other species",scGen,8,2,-0.05765074341289461,0.25
-PCA,no change,15,10,0.026837230406470014,0.1876220703125
-PCA,scGen,15,7,-0.0020210887194006544,0.5994873046875

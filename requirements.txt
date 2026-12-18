@@ -19,3 +19,4 @@ umap-learn
 gseapy
 harmonypy
 scvi-tools
+adjustText

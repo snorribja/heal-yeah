@@ -1,7 +1,0 @@
-accession,sample,arm,cells_before,removed_low_genes,removed_high_mitochondrial,removed_doublets,cells_after,percent_kept,doublet_filter_skipped,doublets_called_but_kept
-tendon,VA001,B6 neonatal uninjured,4665,544,158,30,3933,84.3,False,0
-tendon,VA002,B6 neonatal 3 dpi,11544,719,100,240,10485,90.8,False,0
-tendon,VA003,B6 adult uninjured,171,61,6,0,104,60.8,True,104
-tendon,VA004,B6 adult 3 dpi,5454,267,42,2,5143,94.3,False,0
-tendon,VA006,B6 neonatal 14 dpi,9129,554,194,91,8290,90.8,False,0
-tendon,VA007,B6 adult 14 dpi,5353,227,295,59,4772,89.1,False,0

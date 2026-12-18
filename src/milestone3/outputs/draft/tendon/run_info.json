@@ -1,7 +1,0 @@
-{
- "minutes": 12.4,
- "cells_kept": 32727,
- "matched_genes_missing_in_tendon": 7,
- "models_folder": "C:\\Users\\ashih\\Documents\\GitHub\\neuroscreen_experiments\\heal-yeah\\data\\models\\public_six_studies",
- "note": "no per-cell data is saved; scCODA is descriptive (one sample per group)"
-}

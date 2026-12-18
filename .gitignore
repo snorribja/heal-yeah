@@ -21,3 +21,33 @@ data/
 
 # Backups of replaced files (kept locally, not in Git)
 backups/
+
+# Local work outside the final submission
+/env/
+/huang_lab_data*
+/results/
+/Documents/*
+!/Documents/*_methods.md
+!/Documents/Datasets_and_preprocessing.md
+!/Documents/TranscriptFormer_discussion.md
+!/Documents/STAT 4243 Poster Final.pptx.pdf
+/src/[Mm]ilestone*/
+/src/dataset_overlap_manifest.md
+/src/tf_embedding_generator.py
+/src/transcriptformer.ipynb
+
+# Generated figures and photos
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[sS][vV][gG]
+*.webp
+*.heic
+*.tif
+*.tiff
+*.gif
+/src/poster_figures/full_cohort/
+/src/**/*.pdf
+/src/outputs/*.log
+/src/outputs/report_figures/*_log.txt
+/src/outputs/integration/*.npz
