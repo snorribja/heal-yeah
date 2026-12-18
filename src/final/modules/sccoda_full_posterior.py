@@ -137,8 +137,8 @@ def run(accessions=preprocess_data.ACCESSIONS, priors=PRIORS, rerun=False, refer
     full_posterior/reference_<name>/ so the main fit is kept.
     """
     counts, covariates, automatic_reference = pooled_inputs(accessions)
-    folder = OUTPUT_FOLDER if reference is None else OUTPUT_FOLDER / f"reference_{reference}"
     reference = reference or automatic_reference
+    folder = OUTPUT_FOLDER if reference == automatic_reference else OUTPUT_FOLDER / f"reference_{reference}"
     if reference not in counts.columns:
         raise ValueError(f"{reference} is not one of the pooled cell types: {list(counts.columns)}")
     folder.mkdir(parents=True, exist_ok=True)
@@ -183,7 +183,8 @@ def plot(table, study_vs_pooled=None, file_name="sccoda_pooled.png"):
 
     Cell types whose HDI leaves out 0 in at least one arm are listed first, above a dashed line; within each block
     the cell types with the largest change (either direction, any arm) come first. Faded shapes are the single-study
-    scCODA changes (heart, fin / digit tip, skin).
+    scCODA changes (circle = heart, triangle = fin / digit tip, square = skin); the figure has no legend, so say this
+    in the caption.
     """
     if study_vs_pooled is None:
         study_vs_pooled = pd.read_csv(preprocess_data.RESULTS_FOLDER / "cell_type_growth" / "pooled" / "study_vs_pooled.csv")
@@ -229,13 +230,103 @@ def plot(table, study_vs_pooled=None, file_name="sccoda_pooled.png"):
     axes[0].set_yticks(range(len(cell_types)), labels, fontsize=9)
     axes[0].invert_yaxis()
 
-    legend_handles = [
-        plt.Line2D([], [], marker="o", linestyle="", color="#999999", alpha=0.6, label="single study: heart"),
-        plt.Line2D([], [], marker="^", linestyle="", color="#999999", alpha=0.6, label="single study: fin / digit tip"),
-        plt.Line2D([], [], marker="s", linestyle="", color="#999999", alpha=0.6, label="single study: skin"),
-    ]
-    figure.legend(handles=legend_handles, loc="upper center", bbox_to_anchor=(0.5, 0.0), ncol=3, frameon=False,
-                  fontsize=8.5)
+    FIGURE_FOLDER.mkdir(parents=True, exist_ok=True)
+    figure.savefig(FIGURE_FOLDER / file_name, dpi=200, bbox_inches="tight")
+    return figure
+
+
+# ---------------- pooled over several reference cell types ----------------
+# Every scCODA change is relative to the reference cell type, so the reference itself never gets a value. Fitting
+# again with other stable reference types and pooling the runs gives every cell type (fibroblast included) a change.
+REFERENCES = ["fibroblast", "endothelial", "mural"]   # the most stable types: in nearly every sample, abundant, not expected to change
+REFERENCE_MARKERS = {"fibroblast": "o", "endothelial": "^", "mural": "s"}
+SEVERAL_REFERENCES_FOLDER = OUTPUT_FOLDER / "several_references"
+
+
+def load_draws(reference, prior="normal"):
+    """The saved draws of one run (made by run(reference=...)), as log2 changes: array (draws, covariates, cell types)."""
+    folder = OUTPUT_FOLDER if reference == REFERENCES[0] else OUTPUT_FOLDER / f"reference_{reference}"
+    saved = np.load(folder / f"draws_{prior}.npz", allow_pickle=False)
+    return saved["beta"] / np.log(2), list(saved["covariate_names"]), list(saved["cell_types"])
+
+
+def run_several_references(references=REFERENCES, prior="normal", rerun=False):
+    """Fits the pooled model once per reference cell type (about half a minute each), then pools the runs.
+
+    For each arm and cell type, the runs where that cell type is not the reference are pooled:
+        mean_log2_change  = mean of the per-run posterior means (every run has the same number of draws)
+        lower_89/upper_89 = 89% HDI of all draws of those runs together
+    Returns (pooled table, per-run table) and saves both to full_posterior/several_references/.
+    """
+    for reference in references:
+        run(priors=[prior], reference=reference, rerun=rerun)
+
+    run_rows, pooled_rows = [], []
+    all_draws = {reference: load_draws(reference, prior) for reference in references}
+    covariate_names, cell_types = all_draws[references[0]][1], all_draws[references[0]][2]
+    for comparison in scCODA.CONDITIONS:
+        for cell_type in cell_types:
+            pooled_draws = []
+            for reference in references:
+                if reference == cell_type:
+                    continue
+                draws, names, types = all_draws[reference]
+                values = draws[:, names.index(comparison), types.index(cell_type)]
+                pooled_draws.append(values)
+                run_rows.append(dict(comparison=comparison, cell_type=cell_type, reference=reference,
+                                     posterior_mean=values.mean()))
+            pooled_draws = np.concatenate(pooled_draws)
+            lower, upper = highest_density_interval(pooled_draws)
+            pooled_rows.append(dict(comparison=comparison, cell_type=cell_type,
+                                    mean_log2_change=pooled_draws.mean(), lower_89=lower, upper_89=upper,
+                                    interval_excludes_zero=bool(lower > 0 or upper < 0),
+                                    probability_above_zero=np.mean(pooled_draws > 0),
+                                    runs_used=len(references) - int(cell_type in references)))
+    pooled, runs = pd.DataFrame(pooled_rows), pd.DataFrame(run_rows)
+    SEVERAL_REFERENCES_FOLDER.mkdir(parents=True, exist_ok=True)
+    pooled.to_csv(SEVERAL_REFERENCES_FOLDER / f"pooled_{prior}.csv", index=False)
+    runs.to_csv(SEVERAL_REFERENCES_FOLDER / f"per_reference_{prior}.csv", index=False)
+    return pooled, runs
+
+
+def plot_several_references(pooled, runs, file_name="sccoda_pooled_several_references.png"):
+    """Same layout as plot(), but with the changes pooled over several reference cell types, so every cell type
+    (fibroblast included) has a dot. Dots are the mean log2 change over the runs with the 89% HDI of all their draws;
+    faded shapes are the mean of each single run (circle = fibroblast, triangle = endothelial, square = mural
+    reference; the figure has no legend, so say this in the caption). Rows are ordered as in plot(), without the dashed line."""
+    pooled = pooled[pooled["cell_type"] != "other"]
+    runs = runs[runs["cell_type"] != "other"]
+    references = list(runs["reference"].unique())
+    arm_means = pooled.pivot_table(index="cell_type", columns="comparison", values="mean_log2_change")
+    ranked = list(arm_means.abs().max(axis=1).sort_values(ascending=False).index)
+    passing = set(pooled.loc[pooled["interval_excludes_zero"].astype(bool), "cell_type"])
+    top_block = [cell_type for cell_type in ranked if cell_type in passing]
+    cell_types = top_block + sorted(cell_type for cell_type in ranked if cell_type not in passing)
+    row_of = {name: row for row, name in enumerate(cell_types)}
+
+    largest = max(pooled[["lower_89", "upper_89"]].abs().max().max(), runs["posterior_mean"].abs().max())
+    limit = max(3.6, float(np.ceil(largest * 2) / 2) + 0.2)
+
+    figure, axes = plt.subplots(1, 3, figsize=(11, 5.6), sharey=True, gridspec_kw=dict(wspace=0.08))
+    for axis, (comparison, title, color) in zip(axes, ARMS):
+        arm = pooled[pooled["comparison"] == comparison]
+        axis.axvline(0, color="#999999", linewidth=1)
+        for _, row in arm.iterrows():
+            y = row_of[row["cell_type"]]
+            mean = row["mean_log2_change"]
+            axis.errorbar(mean, y, xerr=[[mean - row["lower_89"]], [row["upper_89"] - mean]], fmt="o", color=color,
+                          markersize=6, elinewidth=1, capsize=3, capthick=1, zorder=3)
+        for _, row in runs[runs["comparison"] == comparison].iterrows():
+            axis.scatter(row["posterior_mean"], row_of[row["cell_type"]] + 0.28,
+                         marker=REFERENCE_MARKERS.get(row["reference"], "D"), s=22, color=color, alpha=0.45,
+                         linewidths=0, zorder=2)
+        axis.set_title(title, fontsize=10, fontweight="bold", color=color)
+        axis.set_xlim(-limit, limit)
+        axis.grid(axis="x", color="#eeeeee")
+        axis.set_axisbelow(True)
+        axis.set_xlabel("scCODA log2 change\n(injured vs uninjured)", fontsize=9)
+    axes[0].set_yticks(range(len(cell_types)), [name.replace("_", " ") for name in cell_types], fontsize=9)
+    axes[0].invert_yaxis()
     FIGURE_FOLDER.mkdir(parents=True, exist_ok=True)
     figure.savefig(FIGURE_FOLDER / file_name, dpi=200, bbox_inches="tight")
     return figure

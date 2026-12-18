@@ -39,7 +39,7 @@ def run():
     for axis, name in zip(axes, MAIN_MODELS):
         table = tables[name].reindex(cell_types)
         scaled = (table / table.max().max()).to_numpy(dtype=float)
-        image = axis.imshow(np.ma.masked_invalid(scaled), cmap=colormap, vmin=0, vmax=1, aspect="auto")
+        axis.imshow(np.ma.masked_invalid(scaled), cmap=colormap, vmin=0, vmax=1, aspect="auto")
         for (row, column), value in np.ndenumerate(table.to_numpy(dtype=float)):
             if np.isfinite(value):
                 axis.text(column, row, f"{value:.2f}", ha="center", va="center", fontsize=SMALL,
@@ -62,12 +62,7 @@ def run():
         figure.text(label_left - 0.016, (top + bottom) / 2, lineage.replace(" / ", " /\n").replace("neural crest", "neural\ncrest"),
                     ha="right", va="center", fontsize=SMALL + 0.5, fontweight="bold", linespacing=0.95)
 
-    # thin color bar under the panels instead of at the side, so the panels get the full width
-    color_axis = figure.add_axes([LEFT + 0.15, 0.088, RIGHT - LEFT - 0.3, 0.018])
-    colorbar = figure.colorbar(image, cax=color_axis, orientation="horizontal")
-    colorbar.set_label("activation, scaled to each model's largest value", fontsize=NORMAL, labelpad=2)
-    colorbar.ax.tick_params(labelsize=SMALL, length=2, pad=1.5)
-    colorbar.outline.set_linewidth(0.5)
+    # no color bar: colors are scaled to each model's largest value (said in the caption); the numbers are raw activation
 
     figure.text(0.012, 0.112, ARM_KEY, ha="left", va="top", fontsize=SMALL + 0.5, linespacing=1.2)
 
